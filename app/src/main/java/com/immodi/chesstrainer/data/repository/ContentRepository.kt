@@ -9,15 +9,20 @@ import com.immodi.chesstrainer.core.content.ConceptDto
 import com.immodi.chesstrainer.core.content.ContentValidator
 import com.immodi.chesstrainer.core.content.CurriculumDto
 import com.immodi.chesstrainer.core.content.ExerciseDto
+import com.immodi.chesstrainer.core.content.EndgamePracticeDto
 import com.immodi.chesstrainer.core.content.ExplanationDto
 import com.immodi.chesstrainer.core.content.LessonDto
 import com.immodi.chesstrainer.core.content.LessonSectionDto
+import com.immodi.chesstrainer.core.content.PuzzleDto
+import com.immodi.chesstrainer.core.content.PuzzleSolutionDto
 import com.immodi.chesstrainer.core.content.RejectedMoveDto
 import com.immodi.chesstrainer.data.local.ChessConceptEntity as ConceptEntity
 import com.immodi.chesstrainer.data.local.ChessDatabase
 import com.immodi.chesstrainer.data.local.ContentMetaEntity
+import com.immodi.chesstrainer.data.local.EndgameEntity
 import com.immodi.chesstrainer.data.local.ExerciseEntity
 import com.immodi.chesstrainer.data.local.LessonEntity
+import com.immodi.chesstrainer.data.local.PuzzleEntity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -56,14 +61,18 @@ class ContentRepository(
                 dao.clearConcepts()
                 dao.clearLessons()
                 dao.clearExercises()
+                dao.clearPuzzles()
+                dao.clearEndgames()
                 dao.upsertConcepts(curriculum.concepts.map { it.toEntity() })
                 dao.upsertLessons(curriculum.lessons.mapIndexed { index, lesson -> lesson.toEntity(index) })
                 dao.upsertExercises(
                     curriculum.exercises.mapIndexed { index, exercise -> exercise.toEntity(index) }
                 )
+                dao.upsertPuzzles(curriculum.puzzles.mapIndexed { index, puzzle -> puzzle.toEntity(index) })
+                dao.upsertEndgames(curriculum.endgames.mapIndexed { index, endgame -> endgame.toEntity(index) })
                 dao.upsertMeta(ContentMetaEntity("curriculum", curriculum.version))
             }
-            Log.i(TAG, "Seeded ${curriculum.concepts.size} concepts, ${curriculum.lessons.size} lessons, ${curriculum.exercises.size} exercises")
+            Log.i(TAG, "Seeded ${curriculum.concepts.size} concepts, ${curriculum.lessons.size} lessons, ${curriculum.exercises.size} exercises, ${curriculum.puzzles.size} puzzles, ${curriculum.endgames.size} endgames")
         }
     }
 
@@ -81,11 +90,21 @@ class ContentRepository(
     fun observeExercises(): Flow<List<ExerciseDto>> =
         dao.observeExercises().map { list -> list.map { it.toDto() } }
 
+    fun observePuzzles(): Flow<List<PuzzleDto>> =
+        dao.observePuzzles().map { list -> list.map { it.toDto() } }
+
+    fun observeEndgames(): Flow<List<EndgamePracticeDto>> =
+        dao.observeEndgames().map { list -> list.map { it.toDto() } }
+
     suspend fun concept(id: String): ConceptDto? = dao.concept(id)?.toDto()
 
     suspend fun lesson(id: String): LessonDto? = dao.lesson(id)?.toDto()
 
     suspend fun exercise(id: String): ExerciseDto? = dao.exercise(id)?.toDto()
+
+    suspend fun puzzle(id: String): PuzzleDto? = dao.puzzle(id)?.toDto()
+
+    suspend fun endgame(id: String): EndgamePracticeDto? = dao.endgame(id)?.toDto()
 
     suspend fun exercises(ids: List<String>): List<ExerciseDto> =
         if (ids.isEmpty()) emptyList() else dao.exercises(ids).map { it.toDto() }
@@ -186,6 +205,73 @@ class ContentRepository(
             confidence = "TENTATIVE_INTERPRETATION"
         ),
         transferIds = decodeList(transferIdsJson, String.serializer()),
+        provenance = provenance,
+        reviewStatus = reviewStatus
+    )
+
+    private fun PuzzleDto.toEntity(order: Int) = PuzzleEntity(
+        id = id,
+        version = version,
+        title = title,
+        fen = fen,
+        sideToMove = sideToMove.uppercase(),
+        themesJson = encodeList(themes, String.serializer()),
+        difficulty = difficulty,
+        rating = rating,
+        objective = objective,
+        solutionsJson = json.encodeToString(ListSerializer(PuzzleSolutionDto.serializer()), solutions),
+        hintsJson = encodeList(hints, String.serializer()),
+        explanationJson = json.encodeToString(ExplanationDto.serializer(), explanation),
+        provenance = provenance,
+        reviewStatus = reviewStatus,
+        orderIndex = order
+    )
+
+    private fun PuzzleEntity.toDto() = PuzzleDto(
+        id = id,
+        version = version,
+        title = title,
+        fen = fen,
+        sideToMove = sideToMove,
+        themes = decodeList(themesJson, String.serializer()),
+        difficulty = difficulty,
+        rating = rating,
+        objective = objective,
+        solutions = decodeList(solutionsJson, PuzzleSolutionDto.serializer()),
+        hints = decodeList(hintsJson, String.serializer()),
+        explanation = decodeExplanation(explanationJson) ?: ExplanationDto(
+            summary = "This puzzle is worth reviewing.",
+            confidence = "TENTATIVE_INTERPRETATION"
+        ),
+        provenance = provenance,
+        reviewStatus = reviewStatus
+    )
+
+    private fun EndgamePracticeDto.toEntity(order: Int) = EndgameEntity(
+        id = id,
+        version = version,
+        title = title,
+        fen = fen,
+        sideToMove = sideToMove.uppercase(),
+        objective = objective,
+        conceptIdsJson = encodeList(conceptIds, String.serializer()),
+        difficulty = difficulty,
+        enginePreset = enginePreset,
+        provenance = provenance,
+        reviewStatus = reviewStatus,
+        orderIndex = order
+    )
+
+    private fun EndgameEntity.toDto() = EndgamePracticeDto(
+        id = id,
+        version = version,
+        title = title,
+        fen = fen,
+        sideToMove = sideToMove,
+        objective = objective,
+        conceptIds = decodeList(conceptIdsJson, String.serializer()),
+        difficulty = difficulty,
+        enginePreset = enginePreset,
         provenance = provenance,
         reviewStatus = reviewStatus
     )

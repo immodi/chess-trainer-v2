@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.immodi.chesstrainer.AppContainer
 import com.immodi.chesstrainer.core.content.ConceptDto
+import com.immodi.chesstrainer.core.content.EndgamePracticeDto
 import com.immodi.chesstrainer.core.content.ExerciseDto
 import com.immodi.chesstrainer.core.content.ExerciseType
 import com.immodi.chesstrainer.core.content.typeEnum
@@ -19,6 +20,7 @@ data class TrainUiState(
     val exercises: List<ExerciseDto> = emptyList(),
     val allExercises: List<ExerciseDto> = emptyList(),
     val concepts: Map<String, ConceptDto> = emptyMap(),
+    val endgames: List<EndgamePracticeDto> = emptyList(),
     val attempts: Map<String, List<TrainingAttemptEntity>> = emptyMap(),
     val filter: ExerciseType? = null,
     val recommendedId: String? = null
@@ -35,8 +37,9 @@ class TrainViewModel(private val container: AppContainer) : ViewModel() {
                 container.contentRepository.observeExercises(),
                 container.contentRepository.observeConcepts(),
                 container.progressRepository.observeAllAttempts(),
+                container.contentRepository.observeEndgames(),
                 filter
-            ) { exercises, concepts, attempts, selected ->
+            ) { exercises, concepts, attempts, endgames, selected ->
                 val grouped = attempts.groupBy { it.exerciseId }
                 val filtered = if (selected == null) exercises else exercises.filter { it.typeEnum == selected }
                 val recommended = exercises.firstOrNull { ex ->
@@ -47,6 +50,7 @@ class TrainViewModel(private val container: AppContainer) : ViewModel() {
                     exercises = filtered,
                     allExercises = exercises,
                     concepts = concepts.associateBy { it.id },
+                    endgames = endgames,
                     attempts = grouped,
                     filter = selected,
                     recommendedId = recommended?.id

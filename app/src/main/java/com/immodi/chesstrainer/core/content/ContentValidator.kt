@@ -35,6 +35,12 @@ class ContentValidator(private val rules: ChessRules) {
         if (curriculum.exercises.map { it.id }.size != exerciseIds.size) {
             errors += "Duplicate exercise ids"
         }
+        if (curriculum.puzzles.map { it.id }.size != curriculum.puzzles.distinctBy { it.id }.size) {
+            errors += "Duplicate puzzle ids"
+        }
+        if (curriculum.endgames.map { it.id }.size != curriculum.endgames.distinctBy { it.id }.size) {
+            errors += "Duplicate endgame ids"
+        }
         if (curriculum.lessons.map { it.id }.size != curriculum.lessons.distinctBy { it.id }.size) {
             errors += "Duplicate lesson ids"
         }
@@ -76,6 +82,60 @@ class ContentValidator(private val rules: ChessRules) {
                         errors += "Lesson ${lesson.id}, section '${section.title}': bad highlight $square"
                     }
                 }
+            }
+        }
+
+        for (puzzle in curriculum.puzzles) {
+            val label = "Puzzle ${puzzle.id}"
+            if (!rules.isValidFen(puzzle.fen)) {
+                errors += "$label: invalid FEN"
+                continue
+            }
+            val position = rules.position(puzzle.fen)
+            if (puzzle.sideToMove.startsWith("B", true) && position.sideToMove != ChessSide.BLACK) {
+                errors += "$label: sideToMove says Black but FEN says ${position.sideToMove}"
+            }
+            if (puzzle.sideToMove.startsWith("W", true) && position.sideToMove != ChessSide.WHITE) {
+                errors += "$label: sideToMove says White but FEN says ${position.sideToMove}"
+            }
+            if (puzzle.solutions.isEmpty()) errors += "$label: no solution"
+            for (theme in puzzle.themes) {
+                if (theme !in conceptIds) errors += "$label: unknown theme $theme"
+            }
+            for (solution in puzzle.solutions) {
+                if (solution.moves.isEmpty()) {
+                    errors += "$label: empty solution"
+                    continue
+                }
+                var current = puzzle.fen
+                for ((index, san) in solution.moves.withIndex()) {
+                    val move = rules.applySan(current, san)
+                    if (move == null) {
+                        errors += "$label: illegal solution move '$san' at index $index"
+                        break
+                    }
+                    current = rules.applyUci(current, move.uci)?.fen ?: break
+                }
+            }
+            if (puzzle.hints.isEmpty()) errors += "$label: no hints"
+            if (puzzle.explanation.summary.isBlank()) errors += "$label: no explanation"
+        }
+
+        for (endgame in curriculum.endgames) {
+            val label = "Endgame ${endgame.id}"
+            if (!rules.isValidFen(endgame.fen)) {
+                errors += "$label: invalid FEN"
+                continue
+            }
+            val position = rules.position(endgame.fen)
+            if (endgame.sideToMove.startsWith("B", true) && position.sideToMove != ChessSide.BLACK) {
+                errors += "$label: sideToMove says Black but FEN says ${position.sideToMove}"
+            }
+            if (endgame.sideToMove.startsWith("W", true) && position.sideToMove != ChessSide.WHITE) {
+                errors += "$label: sideToMove says White but FEN says ${position.sideToMove}"
+            }
+            for (concept in endgame.conceptIds) {
+                if (concept !in conceptIds) errors += "$label: unknown concept $concept"
             }
         }
 

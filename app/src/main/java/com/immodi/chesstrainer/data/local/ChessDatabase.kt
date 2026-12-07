@@ -19,9 +19,12 @@ import androidx.room.RoomDatabase
         ConceptEvidenceEntity::class,
         UserConceptProgressEntity::class,
         VariationEntity::class,
-        ContentMetaEntity::class
+        ContentMetaEntity::class,
+        PuzzleEntity::class,
+        EndgameEntity::class,
+        PositionAnnotationEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = true
 )
 abstract class ChessDatabase : RoomDatabase() {
@@ -31,6 +34,7 @@ abstract class ChessDatabase : RoomDatabase() {
     abstract fun progressDao(): ProgressDao
     abstract fun userProfileDao(): UserProfileDao
     abstract fun positionDao(): PositionDao
+    abstract fun annotationDao(): AnnotationDao
 
     companion object {
         fun create(context: Context): ChessDatabase =

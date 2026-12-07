@@ -178,6 +178,7 @@ fun SettingsScreen(
                         steps = 15
                     )
                     SwitchRow("Show engine lines while reviewing", settings.showEngineLines, vm::setShowEngineLines)
+                    SwitchRow("Coaching prompts during play", settings.coachingPrompts, vm::setCoachingPrompts)
                 }
             }
 

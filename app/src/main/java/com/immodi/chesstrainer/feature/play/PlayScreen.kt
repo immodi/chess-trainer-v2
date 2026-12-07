@@ -33,6 +33,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -58,7 +59,9 @@ import com.immodi.chesstrainer.core.chess.GameNode
 fun PlayScreen(
     container: AppContainer,
     settings: UserSettings,
-    onNavigate: (String) -> Unit
+    onNavigate: (String) -> Unit,
+    initialFen: String? = null,
+    initialLabel: String? = null
 ) {
     val vm: PlayViewModel = viewModel(factory = viewModelFactory {
         initializer { PlayViewModel(container) }
@@ -69,10 +72,14 @@ fun PlayScreen(
         PlayPhase.SETUP -> PlaySetup(
             state = state,
             settings = settings,
+            initialFen = initialFen,
+            initialLabel = initialLabel,
+            isValidFen = container.chessRules::isValidFen,
             onColor = vm::setColor,
             onPreset = vm::setPreset,
             onTimeControl = vm::setTimeControl,
-            onStart = vm::startGame
+            onStart = vm::startGame,
+            onStartFen = vm::startFromFen
         )
         PlayPhase.PLAYING, PlayPhase.FINISHED -> PlayGame(
             container = container,
@@ -92,11 +99,19 @@ fun PlayScreen(
 private fun PlaySetup(
     state: PlayUiState,
     settings: UserSettings,
+    initialFen: String?,
+    initialLabel: String?,
+    isValidFen: (String) -> Boolean,
     onColor: (ColorChoice) -> Unit,
     onPreset: (EnginePreset) -> Unit,
     onTimeControl: (PlayTimeControl) -> Unit,
-    onStart: () -> Unit
+    onStart: () -> Unit,
+    onStartFen: (String, String?) -> Unit
 ) {
+    var fenText by androidx.compose.runtime.remember(initialFen) {
+        androidx.compose.runtime.mutableStateOf(initialFen ?: "")
+    }
+    var fenError by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf<String?>(null) }
     LazyColumn(
         modifier = Modifier.fillMaxSize().statusBarsPadding(),
         contentPadding = PaddingValues(horizontal = 20.dp, vertical = 18.dp),
@@ -152,6 +167,22 @@ private fun PlaySetup(
             }
         }
         item {
+            SectionCard(
+                title = "Start from a position",
+                subtitle = initialLabel ?: "Optional: paste a FEN to play from a specific position."
+            ) {
+                androidx.compose.material3.OutlinedTextField(
+                    value = fenText,
+                    onValueChange = { fenText = it; fenError = null },
+                    label = { Text("FEN") },
+                    minLines = 2,
+                    modifier = Modifier.fillMaxWidth(),
+                    isError = fenError != null,
+                    supportingText = { fenError?.let { Text(it) } }
+                )
+            }
+        }
+        item {
             SectionCard(title = "Time control") {
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(PlayTimeControl.entries) { control ->
@@ -170,10 +201,21 @@ private fun PlaySetup(
             }
         }
         item {
-            Button(onClick = onStart, modifier = Modifier.fillMaxWidth()) {
+            Button(
+                onClick = {
+                    if (fenText.isBlank()) {
+                        onStart()
+                    } else if (!isValidFen(fenText.trim())) {
+                        fenError = "This FEN is not a valid position."
+                    } else {
+                        onStartFen(fenText.trim(), initialLabel)
+                    }
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
                 Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
-                Text("Start game")
+                Text(if (fenText.isBlank()) "Start game" else "Start from position")
             }
         }
         item {
@@ -240,6 +282,22 @@ private fun PlayGame(
                         active = sideToMove == ChessSide.BLACK && state.phase == PlayPhase.PLAYING,
                         modifier = Modifier.weight(1f)
                     )
+                }
+            }
+        }
+
+        state.prompt?.let { prompt ->
+            item {
+                Card(
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.65f)
+                    ),
+                    shape = RoundedCornerShape(16.dp)
+                ) {
+                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                        Text("Coach prompt", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                        Text(prompt, style = MaterialTheme.typography.bodyMedium)
+                    }
                 }
             }
         }

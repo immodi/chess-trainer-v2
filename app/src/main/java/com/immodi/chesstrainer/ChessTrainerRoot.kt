@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Extension
 import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.PlayArrow
@@ -28,10 +29,13 @@ import androidx.navigation.navArgument
 import com.immodi.chesstrainer.data.repository.UserSettings
 import com.immodi.chesstrainer.feature.analyze.AnalyzeScreen
 import com.immodi.chesstrainer.feature.analyze.GameReviewScreen
+import com.immodi.chesstrainer.feature.diagnostic.DiagnosticScreen
 import com.immodi.chesstrainer.feature.home.HomeScreen
 import com.immodi.chesstrainer.feature.learn.LearnScreen
 import com.immodi.chesstrainer.feature.learn.LessonDetailScreen
 import com.immodi.chesstrainer.feature.play.PlayScreen
+import com.immodi.chesstrainer.feature.puzzles.PuzzleListScreen
+import com.immodi.chesstrainer.feature.puzzles.PuzzleScreen
 import com.immodi.chesstrainer.feature.progress.ProgressScreen
 import com.immodi.chesstrainer.feature.settings.SettingsScreen
 import com.immodi.chesstrainer.feature.train.ExerciseScreen
@@ -48,6 +52,7 @@ private val topDestinations = listOf(
     TopDestination("home", "Home", Icons.Filled.Home),
     TopDestination("learn", "Learn", Icons.Filled.School),
     TopDestination("train", "Train", Icons.Filled.FitnessCenter),
+    TopDestination("puzzles", "Puzzles", Icons.Filled.Extension),
     TopDestination("analyze", "Analyze", Icons.Filled.Search),
     TopDestination("play", "Play", Icons.Filled.PlayArrow)
 )
@@ -136,6 +141,21 @@ fun ChessTrainerRoot(container: AppContainer) {
                     onDone = { navController.popBackStack("train", false) }
                 )
             }
+            composable("puzzles") {
+                PuzzleListScreen(container, onNavigate = { navController.navigate(it) })
+            }
+            composable(
+                route = "puzzles/{puzzleId}",
+                arguments = listOf(navArgument("puzzleId") { type = NavType.StringType })
+            ) { entry ->
+                val puzzleId = entry.arguments?.getString("puzzleId") ?: return@composable
+                PuzzleScreen(
+                    container = container,
+                    puzzleId = puzzleId,
+                    settings = settings,
+                    onBack = { navController.popBackStack() }
+                )
+            }
             composable("analyze") {
                 AnalyzeScreen(container, onNavigate = { navController.navigate(it) })
             }
@@ -148,6 +168,30 @@ fun ChessTrainerRoot(container: AppContainer) {
             }
             composable("play") {
                 PlayScreen(container, settings, onNavigate = { navController.navigate(it) })
+            }
+            composable(
+                route = "play/position?fen={fen}&label={label}",
+                arguments = listOf(
+                    navArgument("fen") { type = NavType.StringType; defaultValue = "" },
+                    navArgument("label") { type = NavType.StringType; defaultValue = "" }
+                )
+            ) { entry ->
+                val fen = entry.arguments?.getString("fen")?.takeIf { it.isNotBlank() }
+                val label = entry.arguments?.getString("label")?.takeIf { it.isNotBlank() }
+                PlayScreen(
+                    container = container,
+                    settings = settings,
+                    onNavigate = { navController.navigate(it) },
+                    initialFen = fen,
+                    initialLabel = label
+                )
+            }
+            composable("diagnostic") {
+                DiagnosticScreen(
+                    container = container,
+                    onBack = { navController.popBackStack() },
+                    onNavigate = { navController.navigate(it) }
+                )
             }
             composable("progress") {
                 ProgressScreen(

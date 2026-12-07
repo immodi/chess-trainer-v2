@@ -10,6 +10,7 @@ import com.immodi.chesstrainer.core.coaching.Coach
 import com.immodi.chesstrainer.core.engine.StockfishEngine
 import com.immodi.chesstrainer.data.local.ChessDatabase
 import com.immodi.chesstrainer.data.repository.AnalysisRepository
+import com.immodi.chesstrainer.data.repository.AnnotationRepository
 import com.immodi.chesstrainer.data.repository.ContentRepository
 import com.immodi.chesstrainer.data.repository.GameRepository
 import com.immodi.chesstrainer.data.repository.ProgressRepository
@@ -52,6 +53,9 @@ class AppContainer(context: Context) {
     }
     val analysisRepository: AnalysisRepository by lazy {
         AnalysisRepository(database)
+    }
+    val annotationRepository: AnnotationRepository by lazy {
+        AnnotationRepository(database)
     }
     val settingsRepository: SettingsRepository by lazy {
         SettingsRepository(appContext)

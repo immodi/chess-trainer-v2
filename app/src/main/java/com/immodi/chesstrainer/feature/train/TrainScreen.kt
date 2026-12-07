@@ -28,6 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import android.net.Uri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
@@ -89,6 +90,61 @@ fun TrainScreen(
                             Icon(Icons.Filled.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
                             Text("Start")
+                        }
+                    }
+                }
+            }
+        }
+
+        item {
+            Card(
+                onClick = { onNavigate("diagnostic") },
+                modifier = Modifier.fillMaxWidth(),
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer
+                )
+            ) {
+                Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text("Short diagnostic assessment", style = MaterialTheme.typography.titleLarge)
+                    Text(
+                        "Six positions across tactics, calculation, defense, positional play, and endgames. Not an Elo estimate.",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
+            }
+        }
+
+        if (state.endgames.isNotEmpty()) {
+            item {
+                SectionCard(
+                    title = "Endgame practice",
+                    subtitle = "Play a curated ending against Stockfish and review the result."
+                ) {
+                    state.endgames.forEach { endgame ->
+                        Card(
+                            onClick = {
+                                onNavigate(
+                                    "play/position?fen=${Uri.encode(endgame.fen)}&label=${Uri.encode(endgame.title)}"
+                                )
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                            colors = CardDefaults.cardColors(
+                                containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f)
+                            ),
+                            shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp)
+                        ) {
+                            Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Text(endgame.title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                                    DifficultyDots(endgame.difficulty)
+                                }
+                                Text(
+                                    endgame.objective,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
                         }
                     }
                 }

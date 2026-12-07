@@ -20,6 +20,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.FlipCameraAndroid
 import androidx.compose.material.icons.filled.IosShare
 import androidx.compose.material.icons.filled.Star
@@ -30,12 +31,15 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -78,6 +82,8 @@ fun GameReviewScreen(
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     var exportName by remember { mutableStateOf("game.pgn") }
+    var showNoteDialog by remember { mutableStateOf(false) }
+    var noteText by remember { mutableStateOf("") }
 
     val exportLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("application/x-chess-pgn")
@@ -123,6 +129,12 @@ fun GameReviewScreen(
                             if (state.currentPly in state.markedPlies) Icons.Filled.Star else Icons.Filled.StarBorder,
                             contentDescription = "Mark position"
                         )
+                    }
+                    IconButton(onClick = {
+                        noteText = state.annotations[state.currentPly] ?: ""
+                        showNoteDialog = true
+                    }) {
+                        Icon(Icons.Filled.EditNote, contentDescription = "Add note")
                     }
                     IconButton(onClick = {
                         exportName = "chess_trainer_${System.currentTimeMillis()}.pgn"
@@ -191,6 +203,22 @@ fun GameReviewScreen(
                     onLast = vm::goToEnd,
                     onFlip = vm::flip
                 )
+            }
+
+            state.annotations[state.currentPly]?.takeIf { it.isNotBlank() }?.let { note ->
+                item {
+                    Card(
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.55f)
+                        ),
+                        shape = RoundedCornerShape(16.dp)
+                    ) {
+                        Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                            Text("Your note", style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
+                            Text(note, style = MaterialTheme.typography.bodyMedium)
+                        }
+                    }
+                }
             }
 
             if (state.exploring) {
@@ -336,6 +364,31 @@ fun GameReviewScreen(
                 }
             }
         }
+    }
+
+    if (showNoteDialog) {
+        AlertDialog(
+            onDismissRequest = { showNoteDialog = false },
+            title = { Text("Position note") },
+            text = {
+                OutlinedTextField(
+                    value = noteText,
+                    onValueChange = { noteText = it },
+                    label = { Text("What do you want to remember here?") },
+                    minLines = 3,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    vm.setNote(noteText)
+                    showNoteDialog = false
+                }) { Text("Save") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showNoteDialog = false }) { Text("Cancel") }
+            }
+        )
     }
 }
 

@@ -88,6 +88,8 @@ data class PlayUiState(
     val timeControl: PlayTimeControl = PlayTimeControl.UNTIMED,
     val playerColor: ChessSide = ChessSide.WHITE,
     val orientation: ChessSide = ChessSide.WHITE,
+    val startFen: String = START_FEN,
+    val positionLabel: String? = null,
     val fen: String = START_FEN,
     val moves: List<ChessMove> = emptyList(),
     val moveSan: List<String> = emptyList(),
@@ -100,6 +102,7 @@ data class PlayUiState(
     val resultReason: String? = null,
     val savedGameId: String? = null,
     val message: String? = null,
+    val prompt: String? = null,
     val settings: UserSettings = UserSettings()
 ) {
     val playerTurn: Boolean
@@ -142,6 +145,25 @@ class PlayViewModel(private val container: AppContainer) : ViewModel() {
             ColorChoice.BLACK -> ChessSide.BLACK
             ColorChoice.RANDOM -> if (Random.nextBoolean()) ChessSide.WHITE else ChessSide.BLACK
         }
+        startFrom(state.startFen, color)
+    }
+
+    fun startFromFen(fen: String, label: String? = null) {
+        val state = _state.value
+        val color = when (state.colorChoice) {
+            ColorChoice.WHITE -> ChessSide.WHITE
+            ColorChoice.BLACK -> ChessSide.BLACK
+            ColorChoice.RANDOM -> if (Random.nextBoolean()) ChessSide.WHITE else ChessSide.BLACK
+        }
+        startFrom(fen, color, label)
+    }
+
+    fun startFrom(fen: String, color: ChessSide, label: String? = null) {
+        if (!container.chessRules.isValidFen(fen)) {
+            _state.value = _state.value.copy(message = "That FEN is not a valid chess position.")
+            return
+        }
+        val state = _state.value
         val clock = state.timeControl.millis
         engineJob?.cancel()
         clockJob?.cancel()
@@ -149,7 +171,9 @@ class PlayViewModel(private val container: AppContainer) : ViewModel() {
             phase = PlayPhase.PLAYING,
             playerColor = color,
             orientation = color,
-            fen = START_FEN,
+            startFen = fen,
+            positionLabel = label,
+            fen = fen,
             moves = emptyList(),
             moveSan = emptyList(),
             lastMove = null,
@@ -163,7 +187,15 @@ class PlayViewModel(private val container: AppContainer) : ViewModel() {
             message = null
         )
         startClock()
-        if (color == ChessSide.BLACK) engineMove()
+        val sideToMove = container.chessRules.position(fen).sideToMove
+        if (sideToMove != color) {
+            engineMove()
+        } else if (state.settings.coachingPrompts) {
+            _state.value = _state.value.copy(
+                prompt = container.positionFacts.extract(fen).facts
+                    .firstOrNull { it.importance >= 3 }?.text
+            )
+        }
     }
 
     fun playMove(from: String, to: String, promotion: Char?) {
@@ -193,7 +225,11 @@ class PlayViewModel(private val container: AppContainer) : ViewModel() {
             moveSan = sans,
             lastMove = newMove
         )
-        _state.value = newState
+        val prompt = if (newState.settings.coachingPrompts) {
+            container.positionFacts.extract(after.fen).facts
+                .firstOrNull { it.importance >= 3 }?.text
+        } else null
+        _state.value = newState.copy(prompt = prompt)
         checkGameOver(after)
     }
 
@@ -343,7 +379,7 @@ class PlayViewModel(private val container: AppContainer) : ViewModel() {
         if (state.moves.size < 2) return
         engineJob?.cancel()
         var moves = state.moves.dropLast(2)
-        var fen = START_FEN
+        var fen = state.startFen
         val accepted = mutableListOf<ChessMove>()
         for (move in moves) {
             val after = container.chessRules.applyUci(fen, move.uci) ?: break
@@ -352,7 +388,7 @@ class PlayViewModel(private val container: AppContainer) : ViewModel() {
         }
         if (fen.split(Regex("\\s+")).getOrNull(1) != state.playerColor.fenLetter() && accepted.isNotEmpty()) {
             accepted.removeAt(accepted.lastIndex)
-            fen = START_FEN
+            fen = state.startFen
             for (move in accepted) fen = container.chessRules.applyUci(fen, move.uci)?.fen ?: fen
         }
         _state.value = state.copy(
@@ -388,7 +424,7 @@ class PlayViewModel(private val container: AppContainer) : ViewModel() {
     private fun saveGame(result: String, reason: String) {
         viewModelScope.launch {
             val state = _state.value
-            val sans = container.chessRules.uciLineToSan(START_FEN, state.moves.map { it.uci })
+            val sans = container.chessRules.uciLineToSan(state.startFen, state.moves.map { it.uci })
                 ?: return@launch
             val date = SimpleDateFormat("yyyy.MM.dd", Locale.US).format(Date())
             val white = if (state.playerColor == ChessSide.WHITE) "You" else "Chess Trainer (${state.preset.name})"
@@ -403,7 +439,7 @@ class PlayViewModel(private val container: AppContainer) : ViewModel() {
                     "TimeControl" to state.timeControl.label,
                     "Termination" to reason
                 ),
-                startFen = START_FEN,
+                startFen = state.startFen,
                 sanMoves = sans,
                 result = result
             )
@@ -412,6 +448,7 @@ class PlayViewModel(private val container: AppContainer) : ViewModel() {
                 black = black,
                 result = result,
                 pgn = pgn,
+                startFen = state.startFen,
                 timeControl = state.timeControl.label
             )
             _state.value = _state.value.copy(savedGameId = id)

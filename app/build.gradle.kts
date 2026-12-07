@@ -10,15 +10,30 @@ android {
     namespace = "com.immodi.chesstrainer"
     compileSdk = 35
 
+    val envVersionName = System.getenv("VERSION_NAME")?.takeIf { it.isNotBlank() } ?: "2.1.0"
+    val envVersionCode = System.getenv("VERSION_CODE")?.toIntOrNull() ?: 2
+
     defaultConfig {
         applicationId = "com.immodi.chesstrainer"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "2.0.0"
+        versionCode = envVersionCode
+        versionName = envVersionName
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
+    }
+
+    val releaseKeystore = System.getenv("KEYSTORE_FILE")?.takeIf { it.isNotBlank() }
+    signingConfigs {
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = file(releaseKeystore)
+                storePassword = System.getenv("KEYSTORE_PASSWORD") ?: ""
+                keyAlias = System.getenv("KEY_ALIAS") ?: ""
+                keyPassword = System.getenv("KEY_PASSWORD") ?: ""
+            }
+        }
     }
 
     buildTypes {
@@ -31,6 +46,11 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            // CI publishes an installable APK even when release secrets are not
+            // configured. A real release keystore should be supplied in GitHub
+            // secrets for store-quality signing.
+            signingConfig = signingConfigs.findByName("release")
+                ?: signingConfigs.getByName("debug")
         }
     }
 

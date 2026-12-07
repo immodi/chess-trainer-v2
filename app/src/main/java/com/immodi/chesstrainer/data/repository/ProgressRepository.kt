@@ -1,6 +1,8 @@
 package com.immodi.chesstrainer.data.repository
 
 import com.immodi.chesstrainer.core.content.ExerciseDto
+import com.immodi.chesstrainer.core.content.PuzzleDto
+import com.immodi.chesstrainer.core.training.PuzzleOutcome
 import com.immodi.chesstrainer.data.local.ChessDatabase
 import com.immodi.chesstrainer.data.local.ConceptEvidenceEntity
 import com.immodi.chesstrainer.data.local.TrainingAttemptEntity
@@ -120,6 +122,41 @@ class ProgressRepository(
             exercise.conceptIds.distinct().forEach { refreshConcept(it) }
         }
     }
+
+    suspend fun recordPuzzleAttempt(puzzle: PuzzleDto, outcome: PuzzleOutcome) =
+        withContext(Dispatchers.IO) {
+            val now = System.currentTimeMillis()
+            val attempt = TrainingAttemptEntity(
+                id = UUID.randomUUID().toString(),
+                exerciseId = "puzzle:${puzzle.id}",
+                startedAt = now,
+                completedAt = now,
+                playerMovesJson = outcome.moves.toJsonString(),
+                hintsUsed = outcome.hintsUsed,
+                outcome = when {
+                    outcome.solved -> "SOLVED"
+                    outcome.revealed -> "REVEALED"
+                    else -> "FAILED"
+                },
+                score = outcome.score
+            )
+            dao.upsertAttempt(attempt)
+            val evidence = puzzle.themes.distinct().map { conceptId ->
+                ConceptEvidenceEntity(
+                    id = UUID.randomUUID().toString(),
+                    conceptId = conceptId,
+                    sourceType = "PUZZLE",
+                    sourceId = puzzle.id,
+                    result = if (outcome.solved) "CORRECT" else "INCORRECT",
+                    supportLevel = outcome.score.coerceIn(0.0, 1.0),
+                    timestamp = now
+                )
+            }
+            if (evidence.isNotEmpty()) {
+                dao.insertEvidenceAll(evidence)
+                puzzle.themes.distinct().forEach { refreshConcept(it) }
+            }
+        }
 
     suspend fun recordGameEvidence(
         conceptIds: List<String>,

@@ -62,6 +62,18 @@ interface ContentDao {
     @Query("SELECT * FROM exercises WHERE id IN (:ids)")
     suspend fun exercises(ids: List<String>): List<ExerciseEntity>
 
+    @Query("SELECT * FROM puzzles ORDER BY orderIndex")
+    fun observePuzzles(): Flow<List<PuzzleEntity>>
+
+    @Query("SELECT * FROM puzzles WHERE id = :id")
+    suspend fun puzzle(id: String): PuzzleEntity?
+
+    @Query("SELECT * FROM endgames ORDER BY orderIndex")
+    fun observeEndgames(): Flow<List<EndgameEntity>>
+
+    @Query("SELECT * FROM endgames WHERE id = :id")
+    suspend fun endgame(id: String): EndgameEntity?
+
     @Query("SELECT * FROM content_meta WHERE id = 'curriculum'")
     suspend fun contentMeta(): ContentMetaEntity?
 
@@ -75,6 +87,12 @@ interface ContentDao {
     suspend fun upsertExercises(items: List<ExerciseEntity>)
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertPuzzles(items: List<PuzzleEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertEndgames(items: List<EndgameEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertMeta(meta: ContentMetaEntity)
 
     @Query("DELETE FROM concepts")
@@ -85,6 +103,33 @@ interface ContentDao {
 
     @Query("DELETE FROM exercises")
     suspend fun clearExercises()
+
+    @Query("DELETE FROM puzzles")
+    suspend fun clearPuzzles()
+
+    @Query("DELETE FROM endgames")
+    suspend fun clearEndgames()
+}
+
+@Dao
+interface AnnotationDao {
+    @Query("SELECT * FROM annotations WHERE gameId = :gameId ORDER BY ply")
+    fun observeForGame(gameId: String): Flow<List<PositionAnnotationEntity>>
+
+    @Query("SELECT * FROM annotations WHERE gameId = :gameId AND ply = :ply LIMIT 1")
+    suspend fun forPly(gameId: String, ply: Int): PositionAnnotationEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(annotation: PositionAnnotationEntity)
+
+    @Query("DELETE FROM annotations WHERE gameId = :gameId AND ply = :ply")
+    suspend fun deleteForPly(gameId: String, ply: Int)
+
+    @Query("DELETE FROM annotations WHERE gameId = :gameId")
+    suspend fun deleteForGame(gameId: String)
+
+    @Query("DELETE FROM annotations")
+    suspend fun deleteAll()
 }
 
 @Dao

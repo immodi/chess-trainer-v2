@@ -116,6 +116,7 @@ class GameRepository(
     suspend fun delete(id: String) = withContext(Dispatchers.IO) {
         database.analysisDao().clearAnalyses(id)
         database.analysisDao().clearReviews(id)
+        database.annotationDao().deleteForGame(id)
         dao.delete(id)
     }
 
@@ -125,6 +126,7 @@ class GameRepository(
         database.progressDao().clearEvidence()
         database.progressDao().clearProgress()
         database.progressDao().clearAttempts()
+        database.annotationDao().deleteAll()
         dao.deleteAll()
     }
 

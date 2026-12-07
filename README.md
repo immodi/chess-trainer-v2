@@ -18,6 +18,10 @@ language.
 | --- | --- |
 | ![Review](docs/screenshots/review.png) | ![Play](docs/screenshots/play.png) |
 
+| Puzzles | Puzzle | Endgame practice |
+| --- | --- | --- |
+| ![Puzzles](docs/screenshots/puzzles.png) | ![Puzzle](docs/screenshots/puzzle.png) | ![Endgame](docs/screenshots/endgame.png) |
+
 ## What is implemented
 
 - **Dependable chessboard** using Chesslib behind an app-owned `ChessRules`
@@ -41,14 +45,26 @@ language.
 - **Training runner**: guided positions, candidate selection, calculation mode,
   progressive hints, solution, partial credit, saved attempts, transfer
   exercises, and concept evidence.
-- **Seed curriculum**: 43 concepts, 5 lessons, and 19 reviewed exercises across
-  tactics, defense, positional play, and endgames. A CI-friendly validator
-  checks every FEN, accepted line, refutation, hint, and transfer reference.
+- **Puzzle mode**: 12 curated puzzles with daily puzzle, rating/difficulty,
+  progressive hints, automatic opponent replies, solution explanations, and
+  saved puzzle evidence.
+- **Endgame practice and play from FEN**: curated endgame positions or any valid
+  FEN, with engine difficulty presets, clocks, coaching prompts, and saved
+  reviewable games.
+- **Diagnostic assessment**: six positions across candidate moves, tactics,
+  calculation, defense, positional play, and endgames. It seeds the skill
+  profile without pretending to measure Elo.
+- **Persistent annotations**: mark positions and write notes during game
+  review; both survive app restarts.
+- **Seed curriculum**: 48 concepts, 11 lessons, 19 reviewed exercises, 12
+  puzzles, and 4 endgame positions. A CI-friendly validator checks every FEN,
+  accepted line, refutation, hint, puzzle solution, and transfer reference.
 - **Analyze**: import/paste/sample PGN, move navigation, live engine lines,
-  legal variation exploration, full-game screening, deeper re-analysis of key
-  moments, and a concise review summary.
+  legal variation exploration, persistent position notes/marks, full-game
+  screening, deeper re-analysis of key moments, and a concise review summary.
 - **Play**: White/Black/random, difficulty presets, timed or untimed games,
-  takeback, pause, resign, Stockfish replies, saved PGN, and review.
+  takeback, pause, resign, Stockfish replies, optional coaching prompts,
+  arbitrary-FEN starts, saved PGN, and review.
 - **Local progress**: separate skill dimensions, mastery states, evidence
   counts, confidence, spaced-review dates, and evidence-based recommendations.
 - **Settings**: board/piece themes, orientation, coordinates, guidance level,
@@ -114,10 +130,10 @@ The script downloads the official Stockfish source and NNUE nets, builds
 ./gradlew :app:testDebugUnitTest
 ```
 
-Current suite: 48 JVM tests covering perft, FEN, castling, en passant,
+Current suite: 54 JVM tests covering perft, FEN, castling, en passant,
 promotion, mate/stalemate, PGN parsing/export and variations, curriculum
 legality, UCI parsing including real Stockfish output, position facts, exercise
-runner, move classification, and explanation validation.
+runner, puzzle runner, move classification, and explanation validation.
 
 The project was also smoke-tested on an Android 35 x86_64 emulator: content
 seeding, exercise flow, Stockfish startup, live engine lines, full-game
@@ -135,6 +151,37 @@ is `core/content/ContentModels.kt`; `ContentValidator` rejects:
 - duplicate IDs.
 
 `ContentValidationTest` runs this validation on every test run.
+
+## Release workflow
+
+The repository includes two GitHub Actions workflows:
+
+- `.github/workflows/ci.yml` — runs unit tests and builds a debug APK on pushes
+  and pull requests.
+- `.github/workflows/release.yml` — builds, tests, signs, and publishes the APK
+  to a GitHub Release when a tag such as `v2.1.0` is pushed.
+
+```bash
+git tag v2.1.0
+git push origin v2.1.0
+```
+
+The release job publishes:
+
+- `chess-trainer-2.1.0.apk`
+- `SHA256SUMS.txt`
+
+Release signing is optional. If these repository secrets are configured, the
+workflow uses them:
+
+- `ANDROID_KEYSTORE_BASE64`
+- `ANDROID_KEYSTORE_PASSWORD`
+- `ANDROID_KEY_ALIAS`
+- `ANDROID_KEY_PASSWORD`
+
+Without a keystore secret, the release APK is signed with the debug key so it
+remains installable for personal testing. Configure a real keystore before
+distributing through a store.
 
 ## Licensing and provenance
 

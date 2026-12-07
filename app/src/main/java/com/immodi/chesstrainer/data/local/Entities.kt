@@ -186,3 +186,50 @@ data class ContentMetaEntity(
     val version: Int,
     val seededAt: Long = System.currentTimeMillis()
 )
+
+
+@Entity(tableName = "puzzles", indices = [Index("difficulty")])
+data class PuzzleEntity(
+    @PrimaryKey val id: String,
+    val version: Int = 1,
+    val title: String,
+    val fen: String,
+    val sideToMove: String,
+    val themesJson: String = "[]",
+    val difficulty: Int = 1,
+    val rating: Int = 1200,
+    val objective: String,
+    val solutionsJson: String = "[]",
+    val hintsJson: String = "[]",
+    val explanationJson: String,
+    val provenance: String = "",
+    val reviewStatus: String = "REVIEWED",
+    val orderIndex: Int = 0
+)
+
+@Entity(tableName = "endgames", indices = [Index("difficulty")])
+data class EndgameEntity(
+    @PrimaryKey val id: String,
+    val version: Int = 1,
+    val title: String,
+    val fen: String,
+    val sideToMove: String,
+    val objective: String,
+    val conceptIdsJson: String = "[]",
+    val difficulty: Int = 1,
+    val enginePreset: String = "club",
+    val provenance: String = "",
+    val reviewStatus: String = "REVIEWED",
+    val orderIndex: Int = 0
+)
+
+@Entity(tableName = "annotations", indices = [Index("gameId"), Index("ply")])
+data class PositionAnnotationEntity(
+    @PrimaryKey val id: String,
+    val gameId: String,
+    val ply: Int,
+    val fen: String,
+    val note: String = "",
+    val createdAt: Long = System.currentTimeMillis(),
+    val updatedAt: Long = System.currentTimeMillis()
+)

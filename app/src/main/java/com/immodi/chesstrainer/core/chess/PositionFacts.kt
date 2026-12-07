@@ -289,7 +289,7 @@ class PositionFactExtractor(private val rules: ChessRules) {
             val side = if (diff > 0) ChessSide.WHITE else ChessSide.BLACK
             facts += PositionFact(
                 id = "material",
-                text = "${side.displayName()} is ahead by ${kotlin.math.abs(diff)} point(s) of material.",
+                text = "${side.displayName()} is ahead by ${kotlin.math.abs(diff)} point${if (kotlin.math.abs(diff) == 1) "" else "s"} of material.",
                 conceptIds = listOf("material-imbalance"),
                 importance = 3,
                 side = side

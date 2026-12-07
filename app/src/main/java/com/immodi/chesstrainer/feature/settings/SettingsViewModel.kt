@@ -63,6 +63,10 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
         container.settingsRepository.setShowEngineLines(value)
     }
 
+    fun setCoachingPrompts(value: Boolean) = viewModelScope.launch {
+        container.settingsRepository.setCoachingPrompts(value)
+    }
+
     fun clearAllData(onDone: () -> Unit) = viewModelScope.launch {
         container.gameRepository.deleteAll()
         container.progressRepository.clearProgress()

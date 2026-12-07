@@ -27,6 +27,8 @@ class ContentValidationTest {
         assertTrue(curriculum.concepts.size >= 30)
         assertTrue(curriculum.lessons.size >= 4)
         assertTrue(curriculum.exercises.size >= 12)
+        assertTrue(curriculum.puzzles.size >= 10)
+        assertTrue(curriculum.endgames.size >= 3)
         assertTrue(curriculum.exercises.any { it.typeEnum == ExerciseType.DEFENSE })
         assertTrue(curriculum.exercises.any { it.typeEnum == ExerciseType.POSITIONAL_DECISION })
         assertTrue(curriculum.exercises.any { it.typeEnum == ExerciseType.TACTICAL_RECOGNITION })
@@ -41,6 +43,20 @@ class ContentValidationTest {
             assertTrue(exercise.id, exercise.explanation.points.isNotEmpty())
             assertTrue(exercise.id, exercise.conceptIds.isNotEmpty())
             assertEquals(exercise.id, "REVIEWED", exercise.reviewStatus)
+        }
+    }
+
+    @Test
+    fun `every puzzle has a legal solution and every endgame has a valid position`() {
+        curriculum.puzzles.forEach { puzzle ->
+            assertTrue(puzzle.id, rules.isValidFen(puzzle.fen))
+            assertTrue(puzzle.id, puzzle.solutions.isNotEmpty())
+            puzzle.solutions.forEach { solution ->
+                assertTrue(puzzle.id, solution.moves.isNotEmpty())
+            }
+        }
+        curriculum.endgames.forEach { endgame ->
+            assertTrue(endgame.id, rules.isValidFen(endgame.fen))
         }
     }
 

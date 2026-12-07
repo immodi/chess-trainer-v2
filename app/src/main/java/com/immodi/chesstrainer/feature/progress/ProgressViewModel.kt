@@ -41,13 +41,18 @@ class ProgressViewModel(private val container: AppContainer) : ViewModel() {
 
     init {
         viewModelScope.launch {
+            val contentFlow = kotlinx.coroutines.flow.combine(
+                container.contentRepository.observeExercises(),
+                container.contentRepository.observePuzzles()
+            ) { exercises, puzzles -> exercises to puzzles }
             combine(
                 container.progressRepository.observeProgress(),
                 container.contentRepository.observeConcepts(),
-                container.contentRepository.observeExercises(),
+                contentFlow,
                 container.progressRepository.observeAllAttempts(),
                 container.gameRepository.observeGames()
-            ) { progress, concepts, exercises, attempts, games ->
+            ) { progress, concepts, content, attempts, games ->
+                val (exercises, puzzles) = content
                 val conceptById = concepts.associateBy { it.id }
                 val skills = concepts.map { concept ->
                     val p = progress.firstOrNull { it.conceptId == concept.id }
@@ -72,7 +77,8 @@ class ProgressViewModel(private val container: AppContainer) : ViewModel() {
                     loading = false,
                     skills = skills,
                     attempts = attempts.take(12),
-                    exerciseTitles = exercises.associate { it.id to it.title },
+                    exerciseTitles = exercises.associate { it.id to it.title } +
+                        puzzles.associate { "puzzle:${it.id}" to "Puzzle: ${it.title}" },
                     completedAttempts = attempts.count { it.completedAt != null },
                     reliableCount = progress.count {
                         it.mastery == MasteryState.RELIABLE.name ||

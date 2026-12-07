@@ -27,7 +27,8 @@ data class UserSettings(
     val engineThreads: Int = 2,
     val engineHashMb: Int = 64,
     val engineDepth: Int = 14,
-    val showEngineLines: Boolean = true
+    val showEngineLines: Boolean = true,
+    val coachingPrompts: Boolean = true
 )
 
 class SettingsRepository(private val context: Context) {
@@ -44,6 +45,7 @@ class SettingsRepository(private val context: Context) {
         val engineHash = intPreferencesKey("engine_hash")
         val engineDepth = intPreferencesKey("engine_depth")
         val showEngineLines = booleanPreferencesKey("show_engine_lines")
+        val coachingPrompts = booleanPreferencesKey("coaching_prompts")
     }
 
     val settings: Flow<UserSettings> = context.settingsDataStore.data.map { prefs ->
@@ -61,7 +63,8 @@ class SettingsRepository(private val context: Context) {
             engineThreads = prefs[Keys.engineThreads] ?: 2,
             engineHashMb = prefs[Keys.engineHash] ?: 64,
             engineDepth = prefs[Keys.engineDepth] ?: 14,
-            showEngineLines = prefs[Keys.showEngineLines] ?: true
+            showEngineLines = prefs[Keys.showEngineLines] ?: true,
+            coachingPrompts = prefs[Keys.coachingPrompts] ?: true
         )
     }
 
@@ -76,6 +79,7 @@ class SettingsRepository(private val context: Context) {
     suspend fun setEngineHash(value: Int) = edit { it[Keys.engineHash] = value.coerceIn(16, 512) }
     suspend fun setEngineDepth(value: Int) = edit { it[Keys.engineDepth] = value.coerceIn(6, 24) }
     suspend fun setShowEngineLines(value: Boolean) = edit { it[Keys.showEngineLines] = value }
+    suspend fun setCoachingPrompts(value: Boolean) = edit { it[Keys.coachingPrompts] = value }
 
     private suspend fun edit(block: (androidx.datastore.preferences.core.MutablePreferences) -> Unit) {
         context.settingsDataStore.edit { block(it) }

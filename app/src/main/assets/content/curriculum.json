@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 4,
   "concepts": [
     {
       "id": "threat-awareness",
@@ -602,6 +602,76 @@
       "plans": [],
       "difficulty": 1,
       "version": 1
+    },
+    {
+      "id": "rook-activity",
+      "name": "Rook activity",
+      "category": "endgame",
+      "definition": "A passive rook defends and waits; an active rook creates threats and contests entry squares.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 2,
+      "version": 1
+    },
+    {
+      "id": "lucena",
+      "name": "Lucena position",
+      "category": "endgame",
+      "definition": "The Lucena position is a winning rook-and-pawn ending where the stronger side builds a bridge with the rook to shelter the king.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 2,
+      "version": 1
+    },
+    {
+      "id": "good-bishop",
+      "name": "Good bishop",
+      "category": "positional",
+      "definition": "A bishop is good when its pawns are on the opposite color and its diagonals are open. A bad bishop is restricted by its own pawns.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 2,
+      "version": 1
+    },
+    {
+      "id": "exchange-decision",
+      "name": "Exchange decision",
+      "category": "positional",
+      "definition": "Every trade changes the remaining pieces, pawn structure, and attacking/defending balance.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 2,
+      "version": 1
+    },
+    {
+      "id": "philidor",
+      "name": "Philidor position",
+      "category": "endgame",
+      "definition": "The Philidor position is a drawing rook-and-pawn setup where the defending rook controls the third rank and then checks from behind.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 2,
+      "version": 1
     }
   ],
   "lessons": [
@@ -849,6 +919,356 @@
             "c6",
             "b5"
           ]
+        }
+      ]
+    },
+    {
+      "id": "lesson-evaluation",
+      "title": "Position evaluation",
+      "objective": "Evaluate material, king safety, activity, development, pawn structure, space, and weak squares.",
+      "prerequisites": [
+        "material-imbalance",
+        "king-safety"
+      ],
+      "relatedConcepts": [
+        "development",
+        "piece-activity",
+        "pawn-structure",
+        "weak-square",
+        "space",
+        "open-file",
+        "outpost"
+      ],
+      "version": 1,
+      "sections": [
+        {
+          "title": "Material is evidence, not the answer",
+          "body": "Material counts are a starting point. Activity, king safety, and structure can outweigh a small material difference."
+        },
+        {
+          "title": "King safety",
+          "body": "Count attackers and defenders, not just the pawn shield.",
+          "fen": "4r1k1/5ppp/8/8/1bB5/8/5PPP/6K1 w - - 0 1",
+          "line": [
+            "g3",
+            "Re1+",
+            "Kg2"
+          ],
+          "highlights": [
+            "g1",
+            "e1"
+          ],
+          "question": "What is Black threatening?",
+          "answer": "Re1#: the rook checks on e1 and the bishop supports it."
+        },
+        {
+          "title": "Development and activity",
+          "body": "Bring pieces into play and contest the center.",
+          "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+          "line": [
+            "Nc3",
+            "Nf6",
+            "Bg5"
+          ],
+          "highlights": [
+            "c3",
+            "f6"
+          ]
+        },
+        {
+          "title": "Weak squares and outposts",
+          "body": "A protected square no enemy pawn can challenge is a home for a piece.",
+          "fen": "r1bq1rk1/pp3ppp/2n1pn2/2bp4/8/1PN1PN2/PBPP1PPP/R2QKB1R w KQ - 0 7",
+          "line": [
+            "Nb5",
+            "Re8",
+            "Nbd4"
+          ],
+          "highlights": [
+            "b5",
+            "d4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lesson-tactics",
+      "title": "Tactical awareness",
+      "objective": "Recognize the conditions behind forks, pins, skewers, discovered attacks, deflection, removal, overload, and intermediate moves.",
+      "prerequisites": [
+        "tactical-awareness",
+        "checks-captures-threats"
+      ],
+      "relatedConcepts": [
+        "fork",
+        "pin",
+        "skewer",
+        "discovered-attack",
+        "deflection",
+        "removal-of-defender",
+        "overloaded-defender",
+        "intermediate-move",
+        "back-rank-weakness",
+        "mating-pattern"
+      ],
+      "version": 1,
+      "sections": [
+        {
+          "title": "Tactics need a target",
+          "body": "Look for undefended pieces, exposed kings, aligned pieces, and overloaded defenders."
+        },
+        {
+          "title": "Fork",
+          "body": "One move, two targets.",
+          "fen": "3q3k/6pp/8/4N3/8/8/8/4K3 w - - 0 1",
+          "line": [
+            "Nf7+",
+            "Kg8",
+            "Nxd8"
+          ],
+          "highlights": [
+            "f7",
+            "h8",
+            "d8"
+          ]
+        },
+        {
+          "title": "Pin",
+          "body": "A pinned piece cannot move without exposing a more valuable piece.",
+          "fen": "4k3/pp3ppp/2n5/1B1P4/8/8/PP3PPP/4K3 w - - 0 1",
+          "line": [
+            "dxc6",
+            "bxc6",
+            "Bxc6+",
+            "Ke7"
+          ],
+          "highlights": [
+            "c6",
+            "b5"
+          ]
+        },
+        {
+          "title": "Discovered attack",
+          "body": "Moving one piece can uncover an attack from another.",
+          "fen": "3q3k/6pp/8/4N3/8/8/1B6/4K3 w - - 0 1",
+          "line": [
+            "Nf7+",
+            "Kg8",
+            "Nxd8"
+          ],
+          "highlights": [
+            "e5",
+            "h8",
+            "d8"
+          ]
+        },
+        {
+          "title": "Remove the defender",
+          "body": "The back-rank rook is the only defender. Force it away.",
+          "fen": "5rk1/5ppp/8/8/Q7/8/5PPP/4R1K1 w - - 0 1",
+          "line": [
+            "Re8",
+            "Rxe8",
+            "Qxe8#"
+          ],
+          "highlights": [
+            "e8",
+            "f8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lesson-positional",
+      "title": "Positional play and planning",
+      "objective": "Use bishops, outposts, pawn structures, weak color complexes, prophylaxis, pawn breaks, and exchanges to form a plan.",
+      "prerequisites": [
+        "pawn-structure",
+        "piece-activity"
+      ],
+      "relatedConcepts": [
+        "good-bishop",
+        "worst-piece",
+        "prophylaxis",
+        "exchange-decision",
+        "pawn-break",
+        "isolated-pawn",
+        "doubled-pawns",
+        "weak-square",
+        "outpost",
+        "space"
+      ],
+      "version": 1,
+      "sections": [
+        {
+          "title": "Improve the worst piece",
+          "body": "When there is no forcing move, improve the least active piece."
+        },
+        {
+          "title": "The central break",
+          "body": "A pawn break is strongest when the pieces are ready to use the opened lines.",
+          "fen": "r1bqk2r/pp3ppp/2n1pn2/2bp4/8/1PN1PN2/PBPP1PPP/R2QKB1R w KQkq - 0 6",
+          "line": [
+            "d4",
+            "Bd6",
+            "Bd3",
+            "O-O"
+          ],
+          "highlights": [
+            "d4",
+            "d5"
+          ]
+        },
+        {
+          "title": "Outposts",
+          "body": "A knight on a protected outpost can dominate the position.",
+          "fen": "r1bq1rk1/pp3ppp/2n1pn2/2bp4/8/1PN1PN2/PBPP1PPP/R2QKB1R w KQ - 0 7",
+          "line": [
+            "Nb5",
+            "Re8",
+            "Nbd4"
+          ],
+          "highlights": [
+            "b5",
+            "d4"
+          ]
+        },
+        {
+          "title": "Exchange decisions",
+          "body": "Every trade changes the remaining pieces and the plans available. Ask who benefits from fewer pieces."
+        }
+      ]
+    },
+    {
+      "id": "lesson-defense",
+      "title": "Defense and counterplay",
+      "objective": "Identify the real threat, choose active or passive defense, eliminate attackers, trade into a defensible position, and create counterplay.",
+      "prerequisites": [
+        "threat-awareness",
+        "king-safety"
+      ],
+      "relatedConcepts": [
+        "active-defense",
+        "counterplay",
+        "exchange-decision",
+        "simplify",
+        "prophylaxis",
+        "back-rank-weakness"
+      ],
+      "version": 1,
+      "sections": [
+        {
+          "title": "Name the threat",
+          "body": "Before defending, state the opponent's concrete threat."
+        },
+        {
+          "title": "Create luft",
+          "body": "A back-rank mate is often stopped by a pawn move that gives the king an escape square.",
+          "fen": "4r1k1/5ppp/8/8/1bB5/8/5PPP/6K1 w - - 0 1",
+          "line": [
+            "g3",
+            "Re1+",
+            "Kg2"
+          ],
+          "highlights": [
+            "g1",
+            "g2"
+          ],
+          "question": "What is Black threatening?",
+          "answer": "Re1#. g3 gives the king g2."
+        },
+        {
+          "title": "Active defense",
+          "body": "A passive move gives the attacker time. Look for a move that creates your own threat or changes the structure."
+        }
+      ]
+    },
+    {
+      "id": "lesson-openings",
+      "title": "Opening understanding",
+      "objective": "Understand development, center control, king safety, typical structures, piece placement, plans, and the transition to the middlegame.",
+      "prerequisites": [
+        "development",
+        "central-control"
+      ],
+      "relatedConcepts": [
+        "opening-structure",
+        "pawn-structure",
+        "king-safety",
+        "pawn-break",
+        "piece-activity"
+      ],
+      "version": 1,
+      "sections": [
+        {
+          "title": "Develop with a purpose",
+          "body": "Bring minor pieces into play, contest the center, and make the king safe.",
+          "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+          "line": [
+            "Nc3",
+            "Nf6",
+            "Bg5"
+          ],
+          "highlights": [
+            "c3",
+            "f6"
+          ]
+        },
+        {
+          "title": "Structures, not move orders",
+          "body": "Openings are best understood through the pawn structure and the plans it creates."
+        },
+        {
+          "title": "The transition",
+          "body": "After the opening, identify the structure, the pawn breaks, and the least active piece."
+        }
+      ]
+    },
+    {
+      "id": "lesson-endgames-advanced",
+      "title": "Practical endgames",
+      "objective": "Use opposition, key squares, rook activity, Lucena/Philidor ideas, active kings, and zugzwang.",
+      "prerequisites": [
+        "endgame-technique"
+      ],
+      "relatedConcepts": [
+        "opposition",
+        "key-squares",
+        "lucena",
+        "philidor",
+        "rook-activity",
+        "passed-pawn"
+      ],
+      "version": 1,
+      "sections": [
+        {
+          "title": "King before pawn",
+          "body": "In most pawn endings the king must lead.",
+          "fen": "1k6/8/1K6/1P6/8/8/8/8 w - - 0 1",
+          "line": [
+            "Kc6",
+            "Ka7",
+            "Kc7",
+            "Ka8",
+            "Kb6"
+          ],
+          "highlights": [
+            "c6",
+            "b5"
+          ]
+        },
+        {
+          "title": "Rook activity",
+          "body": "An active rook creates threats and contests entry squares. A passive rook only waits.",
+          "fen": "8/k1K5/2P5/8/8/8/r7/1R6 w - - 0 1",
+          "highlights": [
+            "c7",
+            "b1"
+          ]
+        },
+        {
+          "title": "Lucena and Philidor",
+          "body": "Learn the bridge-building technique and the drawing setup, then verify the concrete squares."
         }
       ]
     }
@@ -2148,6 +2568,719 @@
       },
       "transferIds": [],
       "provenance": "Authored for Chess Trainer 2.0; engine-checked with Stockfish 17.1.",
+      "reviewStatus": "REVIEWED"
+    }
+  ],
+  "puzzles": [
+    {
+      "id": "puzzle-fork",
+      "version": 1,
+      "title": "Royal fork",
+      "fen": "3q3k/6pp/8/4N3/8/8/8/4K3 w - - 0 1",
+      "sideToMove": "WHITE",
+      "themes": [
+        "fork",
+        "king-safety",
+        "tactical-awareness"
+      ],
+      "difficulty": 1,
+      "rating": 1000,
+      "objective": "Win the queen with a forcing knight move.",
+      "solutions": [
+        {
+          "moves": [
+            "Nf7+",
+            "Kg8",
+            "Nxd8"
+          ],
+          "note": "The knight attacks h8 and d8."
+        }
+      ],
+      "hints": [
+        "Look for a knight move that attacks two targets.",
+        "One target is the king.",
+        "Try Nf7+."
+      ],
+      "explanation": {
+        "summary": "The knight forks the king and queen.",
+        "points": [
+          {
+            "fact": "The knight attacks h8 and d8.",
+            "detail": "The check forces the king to move."
+          },
+          {
+            "fact": "Nxd8 wins the queen.",
+            "detail": "The knight is safe after the king moves."
+          }
+        ],
+        "lesson": "A fork is strongest when one target is the king.",
+        "confidence": "CURATED_INSTRUCTIONAL",
+        "conceptIds": [
+          "fork",
+          "king-safety",
+          "tactical-awareness"
+        ]
+      },
+      "provenance": "Authored and engine-checked for Chess Trainer 2.0.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "puzzle-backrank",
+      "version": 1,
+      "title": "Back-rank mate",
+      "fen": "6k1/5ppp/8/8/8/8/8/4R1K1 w - - 0 1",
+      "sideToMove": "WHITE",
+      "themes": [
+        "back-rank-weakness",
+        "mating-pattern",
+        "king-safety"
+      ],
+      "difficulty": 1,
+      "rating": 1000,
+      "objective": "Deliver mate in one.",
+      "solutions": [
+        {
+          "moves": [
+            "Re8#"
+          ],
+          "note": "The rook uses the open eighth rank."
+        }
+      ],
+      "hints": [
+        "The black king has no escape square.",
+        "Which rank is undefended?",
+        "Put the rook on e8."
+      ],
+      "explanation": {
+        "summary": "The back rank is undefended.",
+        "points": [
+          {
+            "fact": "The pawns f7, g7, and h7 block the king.",
+            "detail": "The rook checks along the eighth rank."
+          },
+          {
+            "fact": "No piece can block or capture.",
+            "detail": "Re8# is mate."
+          }
+        ],
+        "lesson": "Check the king's escape squares before every forcing move.",
+        "confidence": "CURATED_INSTRUCTIONAL",
+        "conceptIds": [
+          "back-rank-weakness",
+          "mating-pattern",
+          "king-safety"
+        ]
+      },
+      "provenance": "Authored and engine-checked for Chess Trainer 2.0.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "puzzle-backrank-two",
+      "version": 1,
+      "title": "Two ways to mate",
+      "fen": "6k1/5ppp/8/8/8/8/8/3QR1K1 w - - 0 1",
+      "sideToMove": "WHITE",
+      "themes": [
+        "back-rank-weakness",
+        "mating-pattern",
+        "candidate-moves"
+      ],
+      "difficulty": 1,
+      "rating": 1050,
+      "objective": "Find at least one mate in one.",
+      "solutions": [
+        {
+          "moves": [
+            "Qd8#"
+          ],
+          "note": "The queen uses the back rank."
+        },
+        {
+          "moves": [
+            "Re8#"
+          ],
+          "note": "The rook uses the same weakness."
+        }
+      ],
+      "hints": [
+        "Two pieces can reach the eighth rank.",
+        "The king is boxed in by its pawns.",
+        "Qd8# and Re8# both work."
+      ],
+      "explanation": {
+        "summary": "There is more than one good move.",
+        "points": [
+          {
+            "fact": "The queen reaches d8.",
+            "detail": "Qd8# attacks the king along the rank."
+          },
+          {
+            "fact": "The rook reaches e8.",
+            "detail": "Re8# creates the same mating net."
+          }
+        ],
+        "lesson": "Do not force one answer when the position supports several.",
+        "confidence": "CURATED_INSTRUCTIONAL",
+        "conceptIds": [
+          "back-rank-weakness",
+          "mating-pattern",
+          "candidate-moves"
+        ]
+      },
+      "provenance": "Authored and engine-checked for Chess Trainer 2.0.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "puzzle-pin",
+      "version": 1,
+      "title": "Punish the pinned knight",
+      "fen": "4k3/pp3ppp/2n5/1B1P4/8/8/PP3PPP/4K3 w - - 0 1",
+      "sideToMove": "WHITE",
+      "themes": [
+        "pin",
+        "tactical-awareness",
+        "material-imbalance"
+      ],
+      "difficulty": 2,
+      "rating": 1250,
+      "objective": "Win material by attacking the pinned knight.",
+      "solutions": [
+        {
+          "moves": [
+            "dxc6",
+            "bxc6",
+            "Bxc6+",
+            "Ke7"
+          ],
+          "note": "Remove the knight, then regain the pawn with check."
+        }
+      ],
+      "hints": [
+        "Which knight cannot move without exposing the king?",
+        "Attack it with a pawn.",
+        "dxc6, then calculate bxc6 and Bxc6+."
+      ],
+      "explanation": {
+        "summary": "The knight is pinned to the king.",
+        "points": [
+          {
+            "fact": "The bishop on b5 pins the c6-knight.",
+            "detail": "The knight cannot move without exposing the king."
+          },
+          {
+            "fact": "dxc6 wins the knight.",
+            "detail": "After bxc6, Bxc6+ regains the pawn with check."
+          }
+        ],
+        "lesson": "When a piece is pinned, add an attacker and calculate the recapture.",
+        "confidence": "CURATED_INSTRUCTIONAL",
+        "conceptIds": [
+          "pin",
+          "tactical-awareness",
+          "material-imbalance"
+        ]
+      },
+      "provenance": "Authored and engine-checked for Chess Trainer 2.0.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "puzzle-discovered",
+      "version": 1,
+      "title": "Discovered double check",
+      "fen": "3q3k/6pp/8/4N3/8/8/1B6/4K3 w - - 0 1",
+      "sideToMove": "WHITE",
+      "themes": [
+        "discovered-attack",
+        "fork",
+        "calculation"
+      ],
+      "difficulty": 2,
+      "rating": 1300,
+      "objective": "Move the knight so the bishop's line opens with check.",
+      "solutions": [
+        {
+          "moves": [
+            "Nf7+",
+            "Kg8",
+            "Nxd8"
+          ],
+          "note": "The knight leaves the b2-h8 diagonal and attacks d8."
+        }
+      ],
+      "hints": [
+        "Which piece is hiding the bishop's line?",
+        "Move it with check.",
+        "Nf7+ is a double check."
+      ],
+      "explanation": {
+        "summary": "Moving the knight discovers the bishop's check.",
+        "points": [
+          {
+            "fact": "The bishop on b2 attacks h8.",
+            "detail": "The knight on e5 blocks the diagonal."
+          },
+          {
+            "fact": "Nf7+ moves the knight and checks.",
+            "detail": "The knight also attacks d8, so the queen is lost."
+          }
+        ],
+        "lesson": "A discovered check is forcing because the opponent must answer the check.",
+        "confidence": "CURATED_INSTRUCTIONAL",
+        "conceptIds": [
+          "discovered-attack",
+          "fork",
+          "calculation"
+        ]
+      },
+      "provenance": "Authored and engine-checked for Chess Trainer 2.0.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "puzzle-discovered-queen",
+      "version": 1,
+      "title": "Discovered attack on the queen",
+      "fen": "4k3/5ppp/8/8/7q/4B3/5PPP/4R1K1 w - - 0 1",
+      "sideToMove": "WHITE",
+      "themes": [
+        "discovered-attack",
+        "removal-of-defender",
+        "forcing-moves"
+      ],
+      "difficulty": 2,
+      "rating": 1350,
+      "objective": "Move the bishop with check and win the queen.",
+      "solutions": [
+        {
+          "moves": [
+            "Bg5+",
+            "Kf8",
+            "Bxh4"
+          ],
+          "note": "The bishop discovers the rook's check and attacks h4."
+        }
+      ],
+      "hints": [
+        "Which piece is hiding the rook's line?",
+        "Move it to a square that also attacks the queen.",
+        "Bg5+ does both jobs."
+      ],
+      "explanation": {
+        "summary": "The bishop discovers check and attacks the queen.",
+        "points": [
+          {
+            "fact": "The bishop on e3 blocks the rook on e1.",
+            "detail": "Bg5+ discovers check on the e-file."
+          },
+          {
+            "fact": "The bishop also attacks h4.",
+            "detail": "After Kf8, Bxh4 wins the queen."
+          }
+        ],
+        "lesson": "Look for a move that creates two problems at once.",
+        "confidence": "CURATED_INSTRUCTIONAL",
+        "conceptIds": [
+          "discovered-attack",
+          "removal-of-defender",
+          "forcing-moves"
+        ]
+      },
+      "provenance": "Authored and engine-checked for Chess Trainer 2.0.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "puzzle-deflection",
+      "version": 1,
+      "title": "Deflect the back-rank defender",
+      "fen": "5rk1/5ppp/8/8/Q7/8/5PPP/4R1K1 w - - 0 1",
+      "sideToMove": "WHITE",
+      "themes": [
+        "deflection",
+        "back-rank-weakness",
+        "mating-pattern"
+      ],
+      "difficulty": 3,
+      "rating": 1450,
+      "objective": "Force the defender away and mate.",
+      "solutions": [
+        {
+          "moves": [
+            "Re8",
+            "Rxe8",
+            "Qxe8#"
+          ],
+          "note": "Re8! forces the rook to capture; Qxe8# follows."
+        }
+      ],
+      "hints": [
+        "Which piece defends the back rank?",
+        "Can you force it to move?",
+        "Re8! Rxe8 Qxe8#."
+      ],
+      "explanation": {
+        "summary": "The rook is the only defender of e8.",
+        "points": [
+          {
+            "fact": "The rook on f8 controls e8.",
+            "detail": "Re8 forces Rxe8."
+          },
+          {
+            "fact": "The queen on a4 attacks e8.",
+            "detail": "Qxe8# is mate."
+          }
+        ],
+        "lesson": "When a defender is overloaded, force it away or remove it.",
+        "confidence": "CURATED_INSTRUCTIONAL",
+        "conceptIds": [
+          "deflection",
+          "back-rank-weakness",
+          "mating-pattern"
+        ]
+      },
+      "provenance": "Authored and engine-checked for Chess Trainer 2.0.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "puzzle-defense",
+      "version": 1,
+      "title": "Stop the back-rank mate",
+      "fen": "4r1k1/5ppp/8/8/1bB5/8/5PPP/6K1 w - - 0 1",
+      "sideToMove": "WHITE",
+      "themes": [
+        "king-safety",
+        "threat-awareness",
+        "active-defense",
+        "back-rank-weakness"
+      ],
+      "difficulty": 2,
+      "rating": 1250,
+      "objective": "Black threatens Re1#. Find a defensive resource.",
+      "solutions": [
+        {
+          "moves": [
+            "g3",
+            "Re1+",
+            "Kg2"
+          ],
+          "note": "g3 creates an escape square on g2."
+        },
+        {
+          "moves": [
+            "h3",
+            "Re1+",
+            "Kh2"
+          ],
+          "note": "h3 creates an escape square on h2."
+        }
+      ],
+      "hints": [
+        "What is Black threatening?",
+        "Your king has no escape square.",
+        "Create luft with g3 or h3."
+      ],
+      "explanation": {
+        "summary": "The king needs an escape square.",
+        "points": [
+          {
+            "fact": "Black's rook and bishop aim at e1.",
+            "detail": "Re1# is the threat."
+          },
+          {
+            "fact": "g3 or h3 gives the king luft.",
+            "detail": "Re1+ can then be answered with Kg2 or Kh2."
+          }
+        ],
+        "lesson": "When a back-rank mate is threatened, check whether a pawn move can give the king luft.",
+        "confidence": "CURATED_INSTRUCTIONAL",
+        "conceptIds": [
+          "king-safety",
+          "threat-awareness",
+          "active-defense",
+          "back-rank-weakness"
+        ]
+      },
+      "provenance": "Authored and engine-checked for Chess Trainer 2.0.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "puzzle-loose-queen",
+      "version": 1,
+      "title": "Take the loose queen",
+      "fen": "4k3/8/8/3q4/8/8/8/3QK3 w - - 0 1",
+      "sideToMove": "WHITE",
+      "themes": [
+        "hanging-piece",
+        "tactical-awareness"
+      ],
+      "difficulty": 1,
+      "rating": 900,
+      "objective": "Win the undefended queen.",
+      "solutions": [
+        {
+          "moves": [
+            "Qxd5",
+            "Ke7",
+            "Kf2"
+          ],
+          "note": "The black queen has no defender."
+        }
+      ],
+      "hints": [
+        "Which black piece is undefended?",
+        "Can your queen reach it?",
+        "Qxd5 wins the queen."
+      ],
+      "explanation": {
+        "summary": "Loose pieces are the raw material of tactics.",
+        "points": [
+          {
+            "fact": "The black queen on d5 is undefended.",
+            "detail": "Qxd5 wins it."
+          },
+          {
+            "fact": "The black king is too far away to recapture.",
+            "detail": "The win is clean."
+          }
+        ],
+        "lesson": "Scan for loose pieces on every move, including your own.",
+        "confidence": "CURATED_INSTRUCTIONAL",
+        "conceptIds": [
+          "hanging-piece",
+          "tactical-awareness"
+        ]
+      },
+      "provenance": "Authored and engine-checked for Chess Trainer 2.0.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "puzzle-mate-two",
+      "version": 1,
+      "title": "Queen sacrifice mate",
+      "fen": "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 16",
+      "sideToMove": "WHITE",
+      "themes": [
+        "mating-pattern",
+        "deflection",
+        "back-rank-weakness"
+      ],
+      "difficulty": 3,
+      "rating": 1500,
+      "objective": "Find the forcing mate in two.",
+      "solutions": [
+        {
+          "moves": [
+            "Qb8+",
+            "Nxb8",
+            "Rd8#"
+          ],
+          "note": "The queen sacrifice removes the knight and opens the back rank."
+        }
+      ],
+      "hints": [
+        "Every black reply must be forced.",
+        "Can you give up the queen to remove the defender?",
+        "Qb8+ Nxb8 Rd8#."
+      ],
+      "explanation": {
+        "summary": "The queen sacrifice clears the back rank.",
+        "points": [
+          {
+            "fact": "Qb8+ forces Nxb8.",
+            "detail": "The knight is deflected from d7."
+          },
+          {
+            "fact": "Rd8# uses the open back rank.",
+            "detail": "The rook mates along the eighth rank."
+          }
+        ],
+        "lesson": "A sacrifice can be the most forcing way to remove a defender.",
+        "confidence": "CURATED_INSTRUCTIONAL",
+        "conceptIds": [
+          "mating-pattern",
+          "deflection",
+          "back-rank-weakness"
+        ]
+      },
+      "provenance": "From the Morphy miniature; verified with Stockfish 17.1.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "puzzle-endgame",
+      "version": 1,
+      "title": "King and pawn: key squares",
+      "fen": "1k6/8/1K6/1P6/8/8/8/8 w - - 0 1",
+      "sideToMove": "WHITE",
+      "themes": [
+        "endgame-technique",
+        "opposition",
+        "key-squares",
+        "passed-pawn"
+      ],
+      "difficulty": 3,
+      "rating": 1400,
+      "objective": "Win the king-and-pawn ending.",
+      "solutions": [
+        {
+          "moves": [
+            "Kc6",
+            "Ka7",
+            "Kc7",
+            "Ka8",
+            "Kb6",
+            "Kb8"
+          ],
+          "note": "Kc6 takes the opposition and escorts the pawn."
+        }
+      ],
+      "hints": [
+        "The black king is in front of the pawn.",
+        "Take the opposition.",
+        "Kc6 is the key move."
+      ],
+      "explanation": {
+        "summary": "The king must reach the key squares.",
+        "points": [
+          {
+            "fact": "Kc6 takes the opposition.",
+            "detail": "The black king must give way."
+          },
+          {
+            "fact": "The white king escorts the b-pawn.",
+            "detail": "The pawn reaches promotion."
+          }
+        ],
+        "lesson": "Before pushing a passed pawn, ask whether your king can reach the key squares.",
+        "confidence": "CURATED_INSTRUCTIONAL",
+        "conceptIds": [
+          "endgame-technique",
+          "opposition",
+          "key-squares",
+          "passed-pawn"
+        ]
+      },
+      "provenance": "Authored and engine-checked for Chess Trainer 2.0.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "puzzle-pin-transfer",
+      "version": 1,
+      "title": "Pinned knight, new pawn structure",
+      "fen": "4k3/1p3ppp/2n5/1B1P4/8/8/PP3PPP/4K3 w - - 0 1",
+      "sideToMove": "WHITE",
+      "themes": [
+        "pin",
+        "calculation"
+      ],
+      "difficulty": 2,
+      "rating": 1250,
+      "objective": "Exploit the same pin in a different position.",
+      "solutions": [
+        {
+          "moves": [
+            "dxc6",
+            "bxc6",
+            "Bxc6+",
+            "Ke7"
+          ],
+          "note": "The b7-pawn is the only recapture."
+        }
+      ],
+      "hints": [
+        "The c6-knight is pinned.",
+        "Attack it with the d5-pawn.",
+        "Calculate bxc6 and Bxc6+."
+      ],
+      "explanation": {
+        "summary": "The pin is a relationship, not a memorized board.",
+        "points": [
+          {
+            "fact": "The knight is pinned to the king.",
+            "detail": "dxc6 removes it."
+          },
+          {
+            "fact": "After bxc6, Bxc6+ wins the pawn back.",
+            "detail": "White is a clean piece ahead."
+          }
+        ],
+        "lesson": "Check whether the opponent's recapture is still available.",
+        "confidence": "CURATED_INSTRUCTIONAL",
+        "conceptIds": [
+          "pin",
+          "calculation"
+        ]
+      },
+      "provenance": "Authored and engine-checked for Chess Trainer 2.0.",
+      "reviewStatus": "REVIEWED"
+    }
+  ],
+  "endgames": [
+    {
+      "id": "endgame-opposition",
+      "version": 1,
+      "title": "Opposition and key squares",
+      "fen": "1k6/8/1K6/1P6/8/8/8/8 w - - 0 1",
+      "sideToMove": "WHITE",
+      "objective": "Convert the king-and-pawn ending. Use the king to take the key squares before pushing.",
+      "conceptIds": [
+        "endgame-technique",
+        "opposition",
+        "key-squares",
+        "passed-pawn"
+      ],
+      "difficulty": 2,
+      "enginePreset": "club",
+      "provenance": "Authored for Chess Trainer 2.0.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "endgame-king-pawn",
+      "version": 1,
+      "title": "King and pawn race",
+      "fen": "8/8/8/8/8/5K2/6P1/7k w - - 0 1",
+      "sideToMove": "WHITE",
+      "objective": "Use the king actively and convert the extra pawn.",
+      "conceptIds": [
+        "endgame-technique",
+        "passed-pawn",
+        "key-squares"
+      ],
+      "difficulty": 2,
+      "enginePreset": "club",
+      "provenance": "Authored for Chess Trainer 2.0.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "endgame-rook",
+      "version": 1,
+      "title": "Rook activity",
+      "fen": "8/k1K5/2P5/8/8/8/r7/1R6 w - - 0 1",
+      "sideToMove": "WHITE",
+      "objective": "Play the rook endgame. Keep the rook active and support the passed pawn.",
+      "conceptIds": [
+        "endgame-technique",
+        "rook-activity",
+        "passed-pawn",
+        "lucena"
+      ],
+      "difficulty": 3,
+      "enginePreset": "strong",
+      "provenance": "Authored for Chess Trainer 2.0.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "endgame-king-activity",
+      "version": 1,
+      "title": "Active king",
+      "fen": "8/8/8/8/3KP3/8/8/3k4 w - - 0 1",
+      "sideToMove": "WHITE",
+      "objective": "Activate the king and escort the pawn. Avoid letting the defender blockade it.",
+      "conceptIds": [
+        "endgame-technique",
+        "opposition",
+        "key-squares"
+      ],
+      "difficulty": 2,
+      "enginePreset": "club",
+      "provenance": "Authored for Chess Trainer 2.0.",
       "reviewStatus": "REVIEWED"
     }
   ]

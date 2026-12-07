@@ -43,6 +43,7 @@ data class GameReviewUiState(
     val error: String? = null,
     val message: String? = null,
     val markedPlies: Set<Int> = emptySet(),
+    val annotations: Map<Int, String> = emptyMap(),
     val settings: UserSettings = UserSettings()
 ) {
     val currentFen: String
@@ -95,6 +96,14 @@ class GameReviewViewModel(
                     report = report,
                     settings = settings
                 )
+                viewModelScope.launch {
+                    container.annotationRepository.observe(gameId).collect { annotations ->
+                        _state.value = _state.value.copy(
+                            markedPlies = annotations.map { it.ply }.toSet(),
+                            annotations = annotations.associate { it.ply to it.note }
+                        )
+                    }
+                }
                 restartLiveAnalysis()
             }.onFailure {
                 _state.value = GameReviewUiState(loading = false, error = it.message)
@@ -170,8 +179,25 @@ class GameReviewViewModel(
     fun markCurrent() {
         val state = _state.value
         val ply = state.currentPly
-        val marked = if (ply in state.markedPlies) state.markedPlies - ply else state.markedPlies + ply
-        _state.value = state.copy(markedPlies = marked)
+        viewModelScope.launch {
+            if (ply in state.markedPlies) {
+                container.annotationRepository.remove(gameId, ply)
+            } else {
+                container.annotationRepository.setNote(gameId, ply, state.currentFen, "")
+            }
+        }
+    }
+
+    fun setNote(note: String) {
+        val state = _state.value
+        val ply = state.currentPly
+        viewModelScope.launch {
+            if (note.isBlank() && ply !in state.markedPlies) {
+                container.annotationRepository.remove(gameId, ply)
+            } else {
+                container.annotationRepository.setNote(gameId, ply, state.currentFen, note)
+            }
+        }
     }
 
     fun selectMoment(moment: StoredMoment) {
