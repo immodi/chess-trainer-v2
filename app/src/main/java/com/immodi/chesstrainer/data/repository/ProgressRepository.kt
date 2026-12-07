@@ -125,14 +125,16 @@ class ProgressRepository(
         conceptIds: List<String>,
         sourceId: String,
         correct: Boolean,
-        support: Double = 1.0
+        support: Double = 1.0,
+        sourceType: String = "GAME_REVIEW"
     ) = withContext(Dispatchers.IO) {
         val now = System.currentTimeMillis()
+        dao.clearGameEvidence(sourceId)
         val evidence = conceptIds.distinct().map { conceptId ->
             ConceptEvidenceEntity(
                 id = UUID.randomUUID().toString(),
                 conceptId = conceptId,
-                sourceType = "GAME_REVIEW",
+                sourceType = sourceType,
                 sourceId = sourceId,
                 result = if (correct) "CORRECT" else "INCORRECT",
                 supportLevel = support,
@@ -162,7 +164,7 @@ class ProgressRepository(
         previous: UserConceptProgressEntity?
     ): UserConceptProgressEntity {
         if (evidence.isEmpty()) {
-            return previous ?: UserConceptProgressEntity(conceptId = conceptId)
+            return UserConceptProgressEntity(conceptId = conceptId)
         }
         val total = evidence.size
         val correct = evidence.count { it.result == "CORRECT" }

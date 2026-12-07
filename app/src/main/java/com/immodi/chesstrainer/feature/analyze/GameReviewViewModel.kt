@@ -212,6 +212,7 @@ class GameReviewViewModel(
                     }
                 )
                 container.analysisRepository.saveReport(report)
+                recordPlayerGameEvidence(report)
                 _state.value = _state.value.copy(
                     analysisRunning = false,
                     progress = null,
@@ -227,6 +228,29 @@ class GameReviewViewModel(
                 )
             }
         }
+    }
+
+    private suspend fun recordPlayerGameEvidence(
+        report: com.immodi.chesstrainer.core.analysis.GameAnalysisReport
+    ) {
+        val entity = _state.value.entity ?: return
+        val playerSide = when {
+            entity.white == "You" -> ChessSide.WHITE
+            entity.black == "You" -> ChessSide.BLACK
+            else -> return
+        }
+        val concepts = report.keyMoments
+            .filter { it.factsBefore.sideToMove == playerSide }
+            .flatMap { it.explanation?.conceptIds ?: emptyList() }
+            .distinct()
+        container.progressRepository.recordGameEvidence(
+            conceptIds = concepts,
+            sourceId = gameId,
+            correct = false,
+            support = 0.5,
+            sourceType = "GAME_REVIEW"
+        )
+        container.progressRepository.refreshAll()
     }
 
     fun cancelAnalysis() {

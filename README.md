@@ -153,12 +153,10 @@ for the exact bundled Stockfish binaries and any network files before release.
 
 ## Known limitations / next steps
 
-- Game review currently reviews the whole game, not a declared “your side”.
-  Adding a side selector would let game evidence feed the player's concept
-  profile without attributing an opponent's mistakes to the user.
-- Game-review evidence is persisted, but only exercise attempts currently
-  update concept mastery. The `recordGameEvidence` path is ready for a future
-  side-aware review flow.
+- Games played in the app feed game-review evidence into the concept profile
+  for the player's side. Imported PGNs do not yet ask which side the user
+  played, so they are reviewed without attributing mistakes to the user.
+  Adding a side selector on import is the next step.
 - No cloud, account, LLM, opening explorer, repertoire manager, or social play.
 - Board pieces use platform Unicode chess glyphs; a custom vector piece set
   would make rendering more consistent across devices.

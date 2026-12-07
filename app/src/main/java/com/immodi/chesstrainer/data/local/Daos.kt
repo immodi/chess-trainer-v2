@@ -146,6 +146,9 @@ interface ProgressDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertEvidenceAll(evidence: List<ConceptEvidenceEntity>)
 
+    @Query("DELETE FROM concept_evidence WHERE sourceType = 'GAME_REVIEW' AND sourceId = :sourceId")
+    suspend fun clearGameEvidence(sourceId: String)
+
     @Query("SELECT * FROM training_attempts WHERE id = :id")
     suspend fun attempt(id: String): TrainingAttemptEntity?
 
