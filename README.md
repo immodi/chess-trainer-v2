@@ -41,7 +41,7 @@ language.
 - **Training runner**: guided positions, candidate selection, calculation mode,
   progressive hints, solution, partial credit, saved attempts, transfer
   exercises, and concept evidence.
-- **Seed curriculum**: 43 concepts, 5 lessons, and 18 reviewed exercises across
+- **Seed curriculum**: 43 concepts, 5 lessons, and 19 reviewed exercises across
   tactics, defense, positional play, and endgames. A CI-friendly validator
   checks every FEN, accepted line, refutation, hint, and transfer reference.
 - **Analyze**: import/paste/sample PGN, move navigation, live engine lines,

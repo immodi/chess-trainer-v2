@@ -130,6 +130,7 @@ fun TrainScreen(
 }
 
 private val filterTypes = listOf(
+    ExerciseType.CANDIDATE_MOVES,
     ExerciseType.TACTICAL_RECOGNITION,
     ExerciseType.CALCULATION,
     ExerciseType.DEFENSE,

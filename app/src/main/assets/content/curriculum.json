@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "concepts": [
     {
       "id": "threat-awareness",
@@ -854,6 +854,70 @@
     }
   ],
   "exercises": [
+    {
+      "id": "candidate-fork",
+      "version": 1,
+      "title": "Candidate moves: the forcing fork",
+      "fen": "3q3k/6pp/8/4N3/8/8/8/4K3 w - - 0 1",
+      "sideToMove": "WHITE",
+      "type": "CANDIDATE_MOVES",
+      "objective": "Select two or three candidate moves first, then choose the forcing one.",
+      "conceptIds": [
+        "candidate-moves",
+        "fork",
+        "forcing-moves",
+        "king-safety"
+      ],
+      "difficulty": 1,
+      "prerequisites": [
+        "candidate-moves"
+      ],
+      "acceptedMoves": [
+        {
+          "move": "Nf7+",
+          "continuation": [
+            "Kg8",
+            "Nxd8"
+          ],
+          "opponentReplies": [
+            "Kg8"
+          ],
+          "note": "The knight attacks h8 and d8. The check forces the king to move before the queen is taken."
+        }
+      ],
+      "rejectedMoves": [],
+      "hints": [
+        "List the knight's forcing moves, not just its safe moves.",
+        "Which square attacks two valuable targets?",
+        "Choose Nf7+ and check Kg8."
+      ],
+      "explanation": {
+        "summary": "Candidate selection is a process: compare forcing moves before committing.",
+        "points": [
+          {
+            "fact": "The knight on e5 has several legal moves.",
+            "detail": "Only f7 attacks the king and queen at the same time."
+          },
+          {
+            "fact": "The check limits Black's reply.",
+            "detail": "After Kg8, the queen on d8 is lost."
+          }
+        ],
+        "lesson": "A candidate is not automatically the first move you see. Compare what each candidate forces.",
+        "confidence": "CURATED_INSTRUCTIONAL",
+        "conceptIds": [
+          "candidate-moves",
+          "fork",
+          "forcing-moves",
+          "king-safety"
+        ]
+      },
+      "transferIds": [
+        "fork-queen"
+      ],
+      "provenance": "Authored for Chess Trainer 2.0; engine-checked with Stockfish 17.1.",
+      "reviewStatus": "REVIEWED"
+    },
     {
       "id": "fork-queen",
       "version": 1,
