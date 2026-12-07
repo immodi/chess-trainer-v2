@@ -1,0 +1,2090 @@
+{
+  "version": 1,
+  "concepts": [
+    {
+      "id": "threat-awareness",
+      "name": "Opponent threats",
+      "category": "core",
+      "definition": "Mistakes often come from following your own idea while ignoring the opponent's most forcing reply. Identify the opponent's concrete threat before committing.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "hanging-piece",
+      "name": "Loose piece",
+      "category": "core",
+      "definition": "An attacked and insufficiently defended piece can be taken or used to win material.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "pin",
+      "name": "Pin",
+      "category": "core",
+      "definition": "A pinned piece cannot move without exposing a more valuable piece. Attack a pinned piece when it has too few defenders.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "fork",
+      "name": "Fork",
+      "category": "core",
+      "definition": "A fork attacks two or more targets with one move. Knights fork best from protected squares.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "discovered-attack",
+      "name": "Discovered attack",
+      "category": "core",
+      "definition": "Moving one piece can uncover an attack from another. Discovered checks are especially forcing.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "deflection",
+      "name": "Deflection",
+      "category": "core",
+      "definition": "A defender can be distracted or removed so it cannot perform its defensive job.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "removal-of-defender",
+      "name": "Removal of the defender",
+      "category": "core",
+      "definition": "A combination often works only after the key defender is eliminated or deflected.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "back-rank-weakness",
+      "name": "Back-rank weakness",
+      "category": "core",
+      "definition": "A king confined to its back rank can be mated by a rook or queen, especially when there is no escape square.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "mating-pattern",
+      "name": "Mating pattern",
+      "category": "core",
+      "definition": "Mating patterns combine restricted king squares, checking pieces, and the inability to block or capture.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "king-safety",
+      "name": "King safety",
+      "category": "core",
+      "definition": "King safety depends on pawn cover, open lines, attacking pieces, and the defender's ability to bring help.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "candidate-moves",
+      "name": "Candidate moves",
+      "category": "core",
+      "definition": "Strong calculation starts with a small set of plausible candidates, not the first move that comes to mind.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "calculation",
+      "name": "Calculation",
+      "category": "core",
+      "definition": "Calculate forcing lines to a quiet position and always include the opponent's strongest reply.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "opponent-reply",
+      "name": "Opponent's best reply",
+      "category": "core",
+      "definition": "A line is only as good as the opponent's best answer to it.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "checks-captures-threats",
+      "name": "Checks, captures, threats",
+      "category": "core",
+      "definition": "Forcing moves narrow the opponent's choices. Calculate checks, captures, and threats first.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "forcing-moves",
+      "name": "Forcing moves",
+      "category": "core",
+      "definition": "Forcing moves limit the opponent's replies and are easier to calculate accurately.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "pawn-structure",
+      "name": "Pawn structure",
+      "category": "core",
+      "definition": "Pawn structure determines open files, weak squares, space, and long-term targets.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "central-control",
+      "name": "Central control",
+      "category": "core",
+      "definition": "Pieces and pawns that control the central squares can switch between wings and restrict the opponent.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "pawn-break",
+      "name": "Pawn break",
+      "category": "core",
+      "definition": "A pawn break challenges the opponent's structure and opens lines for pieces. Timing matters more than the break itself.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "development",
+      "name": "Development",
+      "category": "core",
+      "definition": "In the opening, bring minor pieces into play, contest the center, and make the king safe.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "opening-structure",
+      "name": "Opening structure",
+      "category": "core",
+      "definition": "Openings are best understood through the pawn structure and the plans it creates, not through memorized move order alone.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "outpost",
+      "name": "Outpost",
+      "category": "core",
+      "definition": "An outpost is a square protected by your pawn that an enemy pawn cannot easily challenge.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "knight-outpost",
+      "name": "Knight outpost",
+      "category": "core",
+      "definition": "Knights are strongest on protected squares in the opponent's half where no enemy pawn can dislodge them.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "worst-piece",
+      "name": "Improve the worst piece",
+      "category": "core",
+      "definition": "When there is no forcing move, improve the least active piece.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "piece-activity",
+      "name": "Piece activity",
+      "category": "core",
+      "definition": "Active pieces create threats faster and can outweigh a small material deficit.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "endgame-technique",
+      "name": "Endgame technique",
+      "category": "core",
+      "definition": "Endgames reward precise king activity, pawn timing, and zugzwang.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "opposition",
+      "name": "Opposition",
+      "category": "core",
+      "definition": "Opposition means the kings face each other with one square between them and the side to move must give way.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "key-squares",
+      "name": "Key squares",
+      "category": "core",
+      "definition": "Key squares are the squares a pawn must reach for the king to escort it to promotion.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "passed-pawn",
+      "name": "Passed pawn",
+      "category": "core",
+      "definition": "A passed pawn has no enemy pawns ahead on its file or adjacent files. Its value grows as it advances.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "active-defense",
+      "name": "Active defense",
+      "category": "core",
+      "definition": "Passive defense gives the attacker time. Active defense creates counter-threats or changes the structure.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "counterplay",
+      "name": "Counterplay",
+      "category": "core",
+      "definition": "Counterplay means creating your own threats rather than only answering the opponent's.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "prophylaxis",
+      "name": "Prophylaxis",
+      "category": "core",
+      "definition": "A prophylactic move prevents the opponent's plan before it starts.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "material-imbalance",
+      "name": "Material imbalance",
+      "category": "core",
+      "definition": "Material counts are evidence, not the whole evaluation. Activity, king safety, and structure can outweigh a small material difference.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "simplify",
+      "name": "Simplification",
+      "category": "core",
+      "definition": "Trade when the remaining position is easier to convert or when you need to relieve pressure.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "open-file",
+      "name": "Open file",
+      "category": "core",
+      "definition": "Rooks are strongest on open and semi-open files.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "isolated-pawn",
+      "name": "Isolated pawn",
+      "category": "core",
+      "definition": "An isolated pawn has no friendly pawns on adjacent files. It can be a strength or a target.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "doubled-pawns",
+      "name": "Doubled pawns",
+      "category": "core",
+      "definition": "Doubled pawns reduce mobility and can leave weak squares, but may open files or support a strong center.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "tactical-awareness",
+      "name": "Tactical awareness",
+      "category": "core",
+      "definition": "Tactics arise from undefended pieces, exposed kings, alignment, and overloaded defenders.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "space",
+      "name": "Space",
+      "category": "core",
+      "definition": "More space gives pieces more squares and makes coordination harder for the opponent.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "initiative",
+      "name": "Initiative",
+      "category": "core",
+      "definition": "The initiative is the ability to keep creating threats so the opponent must react.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "weak-square",
+      "name": "Weak square",
+      "category": "core",
+      "definition": "A weak square cannot be defended by a pawn and can become a permanent home for an enemy piece.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "skewer",
+      "name": "Skewer",
+      "category": "core",
+      "definition": "A skewer attacks a valuable piece so it must move, exposing a less valuable piece behind it.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "intermediate-move",
+      "name": "Intermediate move",
+      "category": "core",
+      "definition": "An in-between check, capture, or threat can be stronger than recapturing immediately.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    },
+    {
+      "id": "overloaded-defender",
+      "name": "Overloaded defender",
+      "category": "core",
+      "definition": "A piece with too many defensive jobs can be distracted by attacking one duty.",
+      "prerequisites": [],
+      "related": [],
+      "misconceptions": [],
+      "features": [],
+      "examples": [],
+      "plans": [],
+      "difficulty": 1,
+      "version": 1
+    }
+  ],
+  "lessons": [
+    {
+      "id": "lesson-threats",
+      "title": "See the opponent's threat",
+      "objective": "Identify the opponent's most forcing idea before choosing your own move.",
+      "prerequisites": [
+        "threat-awareness"
+      ],
+      "relatedConcepts": [
+        "king-safety",
+        "back-rank-weakness",
+        "active-defense"
+      ],
+      "version": 1,
+      "sections": [
+        {
+          "title": "Your plan is not the only plan",
+          "body": "A move that follows your own idea can still fail if the opponent has a more forcing reply. Before committing, name the opponent's threat in concrete terms: which piece, which square, and which move."
+        },
+        {
+          "title": "A concrete threat",
+          "body": "Black's rook and bishop are aimed at the back rank. White's king has no escape square.",
+          "fen": "4r1k1/5ppp/8/8/1bB5/8/5PPP/6K1 w - - 0 1",
+          "highlights": [
+            "g1",
+            "e1"
+          ],
+          "question": "What is Black threatening?",
+          "answer": "Re1#: the rook checks on e1, the bishop supports the rook, and White's own pawns block the king."
+        },
+        {
+          "title": "Defend with a purpose",
+          "body": "g3 creates a flight square on g2. The position is still difficult, but the immediate mate is gone.",
+          "fen": "4r1k1/5ppp/8/8/1bB5/8/5PPP/6K1 w - - 0 1",
+          "line": [
+            "g3",
+            "Re1+",
+            "Kg2"
+          ],
+          "highlights": [
+            "g2",
+            "g3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lesson-loose-pieces",
+      "title": "Loose pieces and forcing moves",
+      "objective": "Use undefended pieces and forcing moves to find tactics.",
+      "prerequisites": [
+        "hanging-piece",
+        "checks-captures-threats"
+      ],
+      "relatedConcepts": [
+        "fork",
+        "deflection",
+        "back-rank-weakness"
+      ],
+      "version": 1,
+      "sections": [
+        {
+          "title": "Start with loose pieces",
+          "body": "Tactics need a target. Scan for pieces that are attacked and not defended, or defended by a less valuable piece. Do this for both sides."
+        },
+        {
+          "title": "A royal fork",
+          "body": "The knight on e5 can attack two squares at once. One of them is the king, so the move is forcing.",
+          "fen": "3q3k/6pp/8/4N3/8/8/8/4K3 w - - 0 1",
+          "line": [
+            "Nf7+",
+            "Kg8",
+            "Nxd8"
+          ],
+          "highlights": [
+            "f7",
+            "h8",
+            "d8"
+          ]
+        },
+        {
+          "title": "Remove the defender",
+          "body": "The black rook is the only defender of the back rank. Re8! forces it away.",
+          "fen": "5rk1/5ppp/8/8/Q7/8/5PPP/4R1K1 w - - 0 1",
+          "line": [
+            "Re8",
+            "Rxe8",
+            "Qxe8#"
+          ],
+          "highlights": [
+            "e8",
+            "f8",
+            "d8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lesson-calculation",
+      "title": "Calculate the opponent's reply",
+      "objective": "Check forcing lines to a quiet position and always include the opponent's best resource.",
+      "prerequisites": [
+        "calculation",
+        "opponent-reply"
+      ],
+      "relatedConcepts": [
+        "discovered-attack",
+        "pin",
+        "candidate-moves"
+      ],
+      "version": 1,
+      "sections": [
+        {
+          "title": "Candidates first",
+          "body": "Before calculating one line deeply, list two or three candidates. Then compare them by the opponent's strongest reply."
+        },
+        {
+          "title": "Move the blocker",
+          "body": "The bishop on e3 blocks the rook. Moving it with check creates two problems at once.",
+          "fen": "4k3/5ppp/8/8/7q/4B3/5PPP/4R1K1 w - - 0 1",
+          "line": [
+            "Bg5+",
+            "Kf8",
+            "Bxh4"
+          ],
+          "highlights": [
+            "g5",
+            "h4",
+            "e1"
+          ]
+        },
+        {
+          "title": "The pinned piece is not free",
+          "body": "The knight is pinned, but White must still calculate the recapture and the follow-up check.",
+          "fen": "4k3/pp3ppp/2n5/1B1P4/8/8/PP3PPP/4K3 w - - 0 1",
+          "line": [
+            "dxc6",
+            "bxc6",
+            "Bxc6+",
+            "Ke7"
+          ],
+          "highlights": [
+            "c6",
+            "b7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lesson-pawn-structure",
+      "title": "Read the pawn structure",
+      "objective": "Turn the pawn structure into a plan: development, central breaks, and outposts.",
+      "prerequisites": [
+        "pawn-structure",
+        "central-control"
+      ],
+      "relatedConcepts": [
+        "pawn-break",
+        "outpost",
+        "development"
+      ],
+      "version": 1,
+      "sections": [
+        {
+          "title": "Structure creates plans",
+          "body": "The pawn structure tells you which files can open, which squares are weak, and where the pieces belong."
+        },
+        {
+          "title": "A developing choice",
+          "body": "White can develop either knight or clarify the center with cxd5. Several plans are reasonable.",
+          "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+          "line": [
+            "Nc3",
+            "Nf6",
+            "Bg5"
+          ],
+          "highlights": [
+            "c3",
+            "f6"
+          ]
+        },
+        {
+          "title": "The central break",
+          "body": "White has more space. The break d4 challenges Black's center and opens lines for the pieces.",
+          "fen": "r1bqk2r/pp3ppp/2n1pn2/2bp4/8/1PN1PN2/PBPP1PPP/R2QKB1R w KQkq - 0 6",
+          "line": [
+            "d4",
+            "Bd6",
+            "Bd3",
+            "O-O"
+          ],
+          "highlights": [
+            "d4",
+            "d5"
+          ]
+        },
+        {
+          "title": "Use an outpost",
+          "body": "A knight on a protected outpost can dominate the position. Nb5 prepares Nbd4.",
+          "fen": "r1bq1rk1/pp3ppp/2n1pn2/2bp4/8/1PN1PN2/PBPP1PPP/R2QKB1R w KQ - 0 7",
+          "line": [
+            "Nb5",
+            "Re8",
+            "Nbd4"
+          ],
+          "highlights": [
+            "b5",
+            "d4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lesson-endgames",
+      "title": "King and pawn fundamentals",
+      "objective": "Use the king actively and recognize key squares and opposition.",
+      "prerequisites": [
+        "endgame-technique"
+      ],
+      "relatedConcepts": [
+        "opposition",
+        "key-squares",
+        "passed-pawn"
+      ],
+      "version": 1,
+      "sections": [
+        {
+          "title": "The king is a piece",
+          "body": "In pawn endings, the king must lead. Pushing the pawn too early can let the defender blockade it."
+        },
+        {
+          "title": "Take the opposition",
+          "body": "Kc6 takes the opposition and prepares to escort the b-pawn. Ka6 also wins.",
+          "fen": "1k6/8/1K6/1P6/8/8/8/8 w - - 0 1",
+          "line": [
+            "Kc6",
+            "Ka7",
+            "Kc7",
+            "Ka8",
+            "Kb6"
+          ],
+          "highlights": [
+            "c6",
+            "b5"
+          ]
+        }
+      ]
+    }
+  ],
+  "exercises": [
+    {
+      "id": "fork-queen",
+      "version": 1,
+      "title": "Fork the king and queen",
+      "fen": "3q3k/6pp/8/4N3/8/8/8/4K3 w - - 0 1",
+      "sideToMove": "WHITE",
+      "type": "TACTICAL_RECOGNITION",
+      "objective": "Find the knight move that attacks the king and the queen at the same time.",
+      "conceptIds": [
+        "fork",
+        "tactical-awareness",
+        "king-safety"
+      ],
+      "difficulty": 1,
+      "prerequisites": [],
+      "acceptedMoves": [
+        {
+          "move": "Nf7+",
+          "continuation": [
+            "Kg8",
+            "Nxd8"
+          ],
+          "opponentReplies": [
+            "Kg8"
+          ],
+          "note": "The knight attacks h8 and d8. After the king moves, the queen falls."
+        }
+      ],
+      "rejectedMoves": [
+        {
+          "move": "Nf3",
+          "refutation": [],
+          "reason": "The knight leaves the kingside without creating a forcing threat."
+        }
+      ],
+      "hints": [
+        "Which two squares does a knight on f7 attack?",
+        "Look for a square that attacks both the king and the queen.",
+        "Try Nf7+."
+      ],
+      "explanation": {
+        "summary": "A knight fork works because the king must answer the check, leaving the queen undefended.",
+        "points": [
+          {
+            "fact": "The knight on e5 can reach f7.",
+            "detail": "From f7 it attacks h8 (the king) and d8 (the queen)."
+          },
+          {
+            "fact": "The check is forcing.",
+            "detail": "White wins the queen after the king moves."
+          }
+        ],
+        "lesson": "A fork is strongest when one of the targets is the king, because the check forces the reply.",
+        "confidence": "CURATED_INSTRUCTIONAL",
+        "conceptIds": [
+          "fork",
+          "tactical-awareness",
+          "king-safety"
+        ]
+      },
+      "transferIds": [
+        "fork-queen-transfer"
+      ],
+      "provenance": "Authored for Chess Trainer 2.0; engine-checked with Stockfish 17.1.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "fork-queen-transfer",
+      "version": 1,
+      "title": "Transfer: find the royal fork",
+      "fen": "3q3k/6p1/7p/4N3/8/8/8/4K3 w - - 0 1",
+      "sideToMove": "WHITE",
+      "type": "TACTICAL_RECOGNITION",
+      "objective": "The same knight idea appears in a slightly different position. Find the fork.",
+      "conceptIds": [
+        "fork",
+        "tactical-awareness"
+      ],
+      "difficulty": 1,
+      "prerequisites": [],
+      "acceptedMoves": [
+        {
+          "move": "Nf7+",
+          "continuation": [
+            "Kg8",
+            "Nxd8"
+          ],
+          "opponentReplies": [
+            "Kg8"
+          ],
+          "note": "The pawn structure is different, but the knight geometry is the same."
+        }
+      ],
+      "rejectedMoves": [],
+      "hints": [
+        "The king is still on h8 and the queen on d8.",
+        "One knight move attacks both.",
+        "Nf7+ wins the queen."
+      ],
+      "explanation": {
+        "summary": "The pattern transfers: identify the targets, not the exact position.",
+        "points": [
+          {
+            "fact": "The knight on e5 has the same fork square.",
+            "detail": "Nf7+ attacks h8 and d8."
+          },
+          {
+            "fact": "The extra pawns do not change the fork.",
+            "detail": "The king must move, and the queen is lost."
+          }
+        ],
+        "lesson": "Pattern recognition means noticing the target geometry, not memorizing one board.",
+        "confidence": "CURATED_INSTRUCTIONAL",
+        "conceptIds": [
+          "fork",
+          "tactical-awareness"
+        ]
+      },
+      "transferIds": [],
+      "provenance": "Authored for Chess Trainer 2.0; engine-checked with Stockfish 17.1.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "backrank-mate",
+      "version": 1,
+      "title": "Back-rank mate",
+      "fen": "6k1/5ppp/8/8/8/8/8/4R1K1 w - - 0 1",
+      "sideToMove": "WHITE",
+      "type": "TACTICAL_RECOGNITION",
+      "objective": "The black king has no escape square. Find the rook move that ends the game.",
+      "conceptIds": [
+        "back-rank-weakness",
+        "mating-pattern",
+        "king-safety"
+      ],
+      "difficulty": 1,
+      "prerequisites": [],
+      "acceptedMoves": [
+        {
+          "move": "Re8#",
+          "continuation": [],
+          "opponentReplies": [],
+          "note": "The rook checks along the eighth rank. The king's own pawns block every escape."
+        }
+      ],
+      "rejectedMoves": [
+        {
+          "move": "Ra1",
+          "refutation": [],
+          "reason": "The rook leaves the eighth rank and gives the king time."
+        }
+      ],
+      "hints": [
+        "Look at the black king's escape squares.",
+        "Which rank is undefended?",
+        "Put the rook on e8."
+      ],
+      "explanation": {
+        "summary": "A back-rank mate is possible because the king cannot move to f8, h8, or any square on the eighth rank without being attacked.",
+        "points": [
+          {
+            "fact": "Black's f7, g7, and h7 pawns block the king's forward escape.",
+            "detail": "The king is confined to the back rank."
+          },
+          {
+            "fact": "The rook can reach e8.",
+            "detail": "Re8+ is mate because no piece can block or capture the rook."
+          }
+        ],
+        "lesson": "Before any forcing move, check whether the opponent's king has an escape square.",
+        "confidence": "CURATED_INSTRUCTIONAL",
+        "conceptIds": [
+          "back-rank-weakness",
+          "mating-pattern",
+          "king-safety"
+        ]
+      },
+      "transferIds": [
+        "backrank-transfer"
+      ],
+      "provenance": "Authored for Chess Trainer 2.0; engine-checked with Stockfish 17.1.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "backrank-transfer",
+      "version": 1,
+      "title": "Transfer: more than one mate",
+      "fen": "6k1/5ppp/8/8/8/8/8/3QR1K1 w - - 0 1",
+      "sideToMove": "WHITE",
+      "type": "TACTICAL_RECOGNITION",
+      "objective": "There are two mating moves. Find at least one and notice why both work.",
+      "conceptIds": [
+        "back-rank-weakness",
+        "mating-pattern",
+        "candidate-moves"
+      ],
+      "difficulty": 1,
+      "prerequisites": [],
+      "acceptedMoves": [
+        {
+          "move": "Qd8#",
+          "continuation": [],
+          "opponentReplies": [],
+          "note": "The queen uses the same back-rank weakness."
+        },
+        {
+          "move": "Re8#",
+          "continuation": [],
+          "opponentReplies": [],
+          "note": "The rook also mates because the queen covers the escape squares."
+        }
+      ],
+      "rejectedMoves": [],
+      "hints": [
+        "The king is still boxed in by its pawns.",
+        "Which pieces can reach the eighth rank?",
+        "Both Qd8# and Re8# work."
+      ],
+      "explanation": {
+        "summary": "Multiple good moves can exist. The position justifies both mates.",
+        "points": [
+          {
+            "fact": "The queen reaches d8.",
+            "detail": "Qd8# attacks the king along the eighth rank."
+          },
+          {
+            "fact": "The rook reaches e8.",
+            "detail": "Re8# uses the same mating net."
+          }
+        ],
+        "lesson": "Do not force one answer when the position supports several.",
+        "confidence": "CURATED_INSTRUCTIONAL",
+        "conceptIds": [
+          "back-rank-weakness",
+          "mating-pattern",
+          "candidate-moves"
+        ]
+      },
+      "transferIds": [],
+      "provenance": "Authored for Chess Trainer 2.0; engine-checked with Stockfish 17.1.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "pin-win",
+      "version": 1,
+      "title": "Attack the pinned knight",
+      "fen": "4k3/pp3ppp/2n5/1B1P4/8/8/PP3PPP/4K3 w - - 0 1",
+      "sideToMove": "WHITE",
+      "type": "TACTICAL_RECOGNITION",
+      "objective": "The knight on c6 is pinned to the king. Win material by attacking it.",
+      "conceptIds": [
+        "pin",
+        "tactical-awareness",
+        "material-imbalance"
+      ],
+      "difficulty": 2,
+      "prerequisites": [],
+      "acceptedMoves": [
+        {
+          "move": "dxc6",
+          "continuation": [
+            "bxc6",
+            "Bxc6+",
+            "Ke7"
+          ],
+          "opponentReplies": [
+            "bxc6"
+          ],
+          "note": "The pawn removes the pinned knight. After the recapture, the bishop takes the pawn with check, leaving White a clean piece ahead."
+        }
+      ],
+      "rejectedMoves": [
+        {
+          "move": "Bxc6+",
+          "refutation": [],
+          "reason": "The bishop takes the knight, but Black recaptures with the b7-pawn and White has only traded bishop for knight."
+        }
+      ],
+      "hints": [
+        "Which black piece cannot move without exposing the king?",
+        "The knight on c6 is pinned by the bishop on b5.",
+        "Attack the pinned piece with dxc6."
+      ],
+      "explanation": {
+        "summary": "A pinned piece is a target, but the attack must win material after the opponent's best reply.",
+        "points": [
+          {
+            "fact": "The bishop on b5 pins the knight on c6 to the king on e8.",
+            "detail": "The knight cannot move without exposing the king."
+          },
+          {
+            "fact": "The pawn on d5 attacks c6.",
+            "detail": "dxc6 wins the knight; after bxc6, Bxc6+ regains the pawn with check."
+          }
+        ],
+        "lesson": "When a piece is pinned, add an attacker and calculate the recapture.",
+        "confidence": "CURATED_INSTRUCTIONAL",
+        "conceptIds": [
+          "pin",
+          "tactical-awareness",
+          "material-imbalance"
+        ]
+      },
+      "transferIds": [
+        "pin-transfer"
+      ],
+      "provenance": "Authored for Chess Trainer 2.0; engine-checked with Stockfish 17.1.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "pin-transfer",
+      "version": 1,
+      "title": "Transfer: the same pin",
+      "fen": "4k3/1p3ppp/2n5/1B1P4/8/8/PP3PPP/4K3 w - - 0 1",
+      "sideToMove": "WHITE",
+      "type": "TACTICAL_RECOGNITION",
+      "objective": "The pawn structure is different. Find the move that exploits the pin.",
+      "conceptIds": [
+        "pin",
+        "calculation"
+      ],
+      "difficulty": 2,
+      "prerequisites": [],
+      "acceptedMoves": [
+        {
+          "move": "dxc6",
+          "continuation": [
+            "bxc6",
+            "Bxc6+",
+            "Ke7"
+          ],
+          "opponentReplies": [
+            "bxc6"
+          ],
+          "note": "The same mechanism works: remove the pinned knight, then regain the pawn with check."
+        }
+      ],
+      "rejectedMoves": [],
+      "hints": [
+        "The knight is still pinned on c6.",
+        "The d5-pawn can attack it.",
+        "Calculate the recapture and the follow-up check."
+      ],
+      "explanation": {
+        "summary": "The pin is a relationship between three pieces; the same relationship transfers to a new position.",
+        "points": [
+          {
+            "fact": "The b7-pawn is the only recapture.",
+            "detail": "After bxc6, Bxc6+ wins the pawn back with check."
+          }
+        ],
+        "lesson": "When the pattern repeats, check whether the opponent's recapture is still available.",
+        "confidence": "CURATED_INSTRUCTIONAL",
+        "conceptIds": [
+          "pin",
+          "calculation"
+        ]
+      },
+      "transferIds": [],
+      "provenance": "Authored for Chess Trainer 2.0; engine-checked with Stockfish 17.1.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "discovered-check",
+      "version": 1,
+      "title": "Discovered double check",
+      "fen": "3q3k/6pp/8/4N3/8/8/1B6/4K3 w - - 0 1",
+      "sideToMove": "WHITE",
+      "type": "CALCULATION",
+      "objective": "Move the knight so the bishop's line opens and the knight itself also attacks the king.",
+      "conceptIds": [
+        "discovered-attack",
+        "fork",
+        "king-safety",
+        "calculation"
+      ],
+      "difficulty": 2,
+      "prerequisites": [],
+      "acceptedMoves": [
+        {
+          "move": "Nf7+",
+          "continuation": [
+            "Kg8",
+            "Nxd8"
+          ],
+          "opponentReplies": [
+            "Kg8"
+          ],
+          "note": "The knight leaves the b2-h8 diagonal, discovering the bishop's check, while also attacking h8 and d8."
+        }
+      ],
+      "rejectedMoves": [
+        {
+          "move": "Nf3",
+          "refutation": [],
+          "reason": "The knight leaves the diagonal but does not create a forcing threat."
+        }
+      ],
+      "hints": [
+        "Which piece is hiding the bishop's line?",
+        "Move the knight with a check.",
+        "Nf7+ is a double check. After Kg8, take the queen."
+      ],
+      "explanation": {
+        "summary": "A discovered check is forcing because the opponent must answer the check before dealing with the other attack.",
+        "points": [
+          {
+            "fact": "The bishop on b2 attacks h8 along the long diagonal.",
+            "detail": "The knight on e5 blocks that diagonal."
+          },
+          {
+            "fact": "Nf7+ moves the knight and gives check.",
+            "detail": "The knight also attacks d8, so the queen is lost after the king moves."
+          }
+        ],
+        "lesson": "When two pieces line up with the king, ask what happens if the blocking piece moves with tempo.",
+        "confidence": "CURATED_INSTRUCTIONAL",
+        "conceptIds": [
+          "discovered-attack",
+          "fork",
+          "king-safety",
+          "calculation"
+        ]
+      },
+      "transferIds": [
+        "discovered-check-transfer"
+      ],
+      "provenance": "Authored for Chess Trainer 2.0; engine-checked with Stockfish 17.1.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "discovered-check-transfer",
+      "version": 1,
+      "title": "Transfer: discover the bishop",
+      "fen": "3q3k/6p1/7p/4N3/8/8/1B6/4K3 w - - 0 1",
+      "sideToMove": "WHITE",
+      "type": "CALCULATION",
+      "objective": "A new pawn structure, the same discovered-check geometry. Calculate the forcing move.",
+      "conceptIds": [
+        "discovered-attack",
+        "fork",
+        "calculation"
+      ],
+      "difficulty": 2,
+      "prerequisites": [],
+      "acceptedMoves": [
+        {
+          "move": "Nf7+",
+          "continuation": [
+            "Kg8",
+            "Nxd8"
+          ],
+          "opponentReplies": [
+            "Kg8"
+          ],
+          "note": "The knight vacates the diagonal and forks the king and queen."
+        }
+      ],
+      "rejectedMoves": [],
+      "hints": [
+        "The bishop still points at h8.",
+        "The knight is still on e5.",
+        "Nf7+ is a double check."
+      ],
+      "explanation": {
+        "summary": "The pawns did not change the line geometry, so the same forcing move works.",
+        "points": [
+          {
+            "fact": "The b2-h8 diagonal is still blocked only by the knight.",
+            "detail": "Nf7+ discovers the bishop and attacks d8."
+          }
+        ],
+        "lesson": "Check what changed and what stayed the same before reusing a pattern.",
+        "confidence": "CURATED_INSTRUCTIONAL",
+        "conceptIds": [
+          "discovered-attack",
+          "fork",
+          "calculation"
+        ]
+      },
+      "transferIds": [],
+      "provenance": "Authored for Chess Trainer 2.0; engine-checked with Stockfish 17.1.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "discovered-attack-queen",
+      "version": 1,
+      "title": "Discovered attack on the queen",
+      "fen": "4k3/5ppp/8/8/7q/4B3/5PPP/4R1K1 w - - 0 1",
+      "sideToMove": "WHITE",
+      "type": "CALCULATION",
+      "objective": "Move the bishop with check so the rook's line opens and the bishop attacks the queen.",
+      "conceptIds": [
+        "discovered-attack",
+        "removal-of-defender",
+        "king-safety",
+        "forcing-moves"
+      ],
+      "difficulty": 2,
+      "prerequisites": [],
+      "acceptedMoves": [
+        {
+          "move": "Bg5+",
+          "continuation": [
+            "Kf8",
+            "Bxh4"
+          ],
+          "opponentReplies": [
+            "Kf8"
+          ],
+          "note": "Bg5+ discovers the rook's check along the e-file and attacks the queen on h4."
+        }
+      ],
+      "rejectedMoves": [
+        {
+          "move": "Bd4+",
+          "refutation": [],
+          "reason": "Bd4+ gives check, but the bishop does not attack the queen, so Black can save it."
+        }
+      ],
+      "hints": [
+        "Which piece is hiding the rook's line?",
+        "Move the bishop to a square that also attacks the queen.",
+        "Bg5+ discovers check and attacks h4."
+      ],
+      "explanation": {
+        "summary": "A discovered attack is strongest when the moving piece creates a second threat.",
+        "points": [
+          {
+            "fact": "The bishop on e3 blocks the rook on e1.",
+            "detail": "Moving the bishop discovers a check on the e-file."
+          },
+          {
+            "fact": "Bg5 attacks h4.",
+            "detail": "After Black answers the check, Bxh4 wins the queen."
+          }
+        ],
+        "lesson": "When you move a blocking piece, look for a square where it also attacks something.",
+        "confidence": "CURATED_INSTRUCTIONAL",
+        "conceptIds": [
+          "discovered-attack",
+          "removal-of-defender",
+          "king-safety",
+          "forcing-moves"
+        ]
+      },
+      "transferIds": [
+        "discovered-attack-transfer"
+      ],
+      "provenance": "Authored for Chess Trainer 2.0; engine-checked with Stockfish 17.1.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "discovered-attack-transfer",
+      "version": 1,
+      "title": "Transfer: check and a second threat",
+      "fen": "4k3/5p1p/6p1/8/7q/4B3/5PPP/4R1K1 w - - 0 1",
+      "sideToMove": "WHITE",
+      "type": "CALCULATION",
+      "objective": "Find the discovered check that also wins the queen.",
+      "conceptIds": [
+        "discovered-attack",
+        "forcing-moves"
+      ],
+      "difficulty": 2,
+      "prerequisites": [],
+      "acceptedMoves": [
+        {
+          "move": "Bg5+",
+          "continuation": [
+            "Kf8",
+            "Bxh4"
+          ],
+          "opponentReplies": [
+            "Kf8"
+          ],
+          "note": "The same geometry repeats: the bishop discovers check and attacks h4."
+        }
+      ],
+      "rejectedMoves": [],
+      "hints": [
+        "The rook is still behind the bishop on the e-file.",
+        "The queen is still on h4.",
+        "Bg5+ does both jobs."
+      ],
+      "explanation": {
+        "summary": "A transfer exercise tests whether you recognize the mechanism rather than the exact position.",
+        "points": [
+          {
+            "fact": "The bishop must leave the e-file with tempo.",
+            "detail": "Bg5+ discovers check and attacks h4."
+          }
+        ],
+        "lesson": "Name the two jobs the moving piece must do.",
+        "confidence": "CURATED_INSTRUCTIONAL",
+        "conceptIds": [
+          "discovered-attack",
+          "forcing-moves"
+        ]
+      },
+      "transferIds": [],
+      "provenance": "Authored for Chess Trainer 2.0; engine-checked with Stockfish 17.1.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "deflection-mate",
+      "version": 1,
+      "title": "Deflect the defender",
+      "fen": "5rk1/5ppp/8/8/Q7/8/5PPP/4R1K1 w - - 0 1",
+      "sideToMove": "WHITE",
+      "type": "CALCULATION",
+      "objective": "The black rook defends the back rank. Remove it and deliver mate.",
+      "conceptIds": [
+        "deflection",
+        "removal-of-defender",
+        "back-rank-weakness",
+        "mating-pattern"
+      ],
+      "difficulty": 3,
+      "prerequisites": [],
+      "acceptedMoves": [
+        {
+          "move": "Re8",
+          "continuation": [
+            "Rxe8",
+            "Qxe8#"
+          ],
+          "opponentReplies": [
+            "Rxe8"
+          ],
+          "note": "Re8! forces the rook to capture, and Qxe8# uses the opened diagonal."
+        }
+      ],
+      "rejectedMoves": [
+        {
+          "move": "Qd4",
+          "refutation": [],
+          "reason": "The queen move does not remove the defender of the back rank."
+        }
+      ],
+      "hints": [
+        "Which black piece is defending the back rank?",
+        "Can you force that piece away?",
+        "Re8! Rxe8 Qxe8#."
+      ],
+      "explanation": {
+        "summary": "The deflection works because the black rook is the only defender of e8.",
+        "points": [
+          {
+            "fact": "The rook on f8 controls e8.",
+            "detail": "Re8 forces Rxe8."
+          },
+          {
+            "fact": "The queen on a4 attacks e8 along the diagonal.",
+            "detail": "After Rxe8, Qxe8# is mate."
+          }
+        ],
+        "lesson": "When a defender is overloaded, give it a more urgent job or remove it.",
+        "confidence": "CURATED_INSTRUCTIONAL",
+        "conceptIds": [
+          "deflection",
+          "removal-of-defender",
+          "back-rank-weakness",
+          "mating-pattern"
+        ]
+      },
+      "transferIds": [],
+      "provenance": "Authored for Chess Trainer 2.0; engine-checked with Stockfish 17.1.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "defense-luft",
+      "version": 1,
+      "title": "Create an escape square",
+      "fen": "4r1k1/5ppp/8/8/1bB5/8/5PPP/6K1 w - - 0 1",
+      "sideToMove": "WHITE",
+      "type": "DEFENSE",
+      "objective": "Black is threatening Re1#. Find a move that gives your king an escape square.",
+      "conceptIds": [
+        "king-safety",
+        "threat-awareness",
+        "active-defense",
+        "back-rank-weakness"
+      ],
+      "difficulty": 2,
+      "prerequisites": [],
+      "acceptedMoves": [
+        {
+          "move": "g3",
+          "continuation": [
+            "Re1+",
+            "Kg2"
+          ],
+          "opponentReplies": [
+            "Re1+"
+          ],
+          "note": "g3 creates g2 for the king; Re1+ is no longer mate."
+        },
+        {
+          "move": "h3",
+          "continuation": [
+            "Re1+",
+            "Kh2"
+          ],
+          "opponentReplies": [
+            "Re1+"
+          ],
+          "note": "h3 creates h2 for the king; the rook check can be answered."
+        }
+      ],
+      "rejectedMoves": [
+        {
+          "move": "Bxf7+",
+          "refutation": [
+            "Kxf7"
+          ],
+          "reason": "The check does not address the back-rank mate; Black simply takes the bishop."
+        }
+      ],
+      "hints": [
+        "What is Black threatening?",
+        "Your king has no escape square on the back rank.",
+        "Create luft with g3 or h3."
+      ],
+      "explanation": {
+        "summary": "The threat is Re1#. Giving the king an escape square removes the mate, even though the position remains difficult.",
+        "points": [
+          {
+            "fact": "Black's rook on e8 can reach e1.",
+            "detail": "The bishop on b4 supports e1, so the king cannot capture."
+          },
+          {
+            "fact": "White's f2, g2, and h2 pawns block the king.",
+            "detail": "g3 or h3 creates a flight square."
+          }
+        ],
+        "lesson": "When a back-rank mate is threatened, check whether a pawn move can give the king luft.",
+        "confidence": "CURATED_INSTRUCTIONAL",
+        "conceptIds": [
+          "king-safety",
+          "threat-awareness",
+          "active-defense",
+          "back-rank-weakness"
+        ]
+      },
+      "transferIds": [],
+      "provenance": "Authored for Chess Trainer 2.0; engine-checked with Stockfish 17.1.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "loose-queen",
+      "version": 1,
+      "title": "Take the loose queen",
+      "fen": "4k3/8/8/3q4/8/8/8/3QK3 w - - 0 1",
+      "sideToMove": "WHITE",
+      "type": "TACTICAL_RECOGNITION",
+      "objective": "The black queen is undefended. Win it.",
+      "conceptIds": [
+        "hanging-piece",
+        "tactical-awareness",
+        "material-imbalance"
+      ],
+      "difficulty": 1,
+      "prerequisites": [],
+      "acceptedMoves": [
+        {
+          "move": "Qxd5",
+          "continuation": [
+            "Ke7",
+            "Kf2"
+          ],
+          "opponentReplies": [
+            "Ke7"
+          ],
+          "note": "The queen on d5 has no defender. Qxd5 wins it."
+        }
+      ],
+      "rejectedMoves": [
+        {
+          "move": "Qd2",
+          "refutation": [],
+          "reason": "The queens stay on the board and the opportunity disappears."
+        }
+      ],
+      "hints": [
+        "Which black piece is undefended?",
+        "Can your queen reach it?",
+        "Qxd5 wins the queen."
+      ],
+      "explanation": {
+        "summary": "Loose pieces are the raw material of tactics. Before calculating a combination, scan for undefended pieces.",
+        "points": [
+          {
+            "fact": "Black's queen on d5 is not defended by the king or any piece.",
+            "detail": "Qxd5 wins it."
+          },
+          {
+            "fact": "The white queen can capture on d5.",
+            "detail": "The black king is too far away to recapture."
+          }
+        ],
+        "lesson": "Scan for loose pieces on every move, including your own.",
+        "confidence": "CURATED_INSTRUCTIONAL",
+        "conceptIds": [
+          "hanging-piece",
+          "tactical-awareness",
+          "material-imbalance"
+        ]
+      },
+      "transferIds": [
+        "loose-queen-transfer"
+      ],
+      "provenance": "Authored for Chess Trainer 2.0; engine-checked with Stockfish 17.1.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "loose-queen-transfer",
+      "version": 1,
+      "title": "Transfer: the loose piece again",
+      "fen": "4k3/8/8/8/3q4/8/8/3QK3 w - - 0 1",
+      "sideToMove": "WHITE",
+      "type": "TACTICAL_RECOGNITION",
+      "objective": "Find the undefended queen in a different position.",
+      "conceptIds": [
+        "hanging-piece",
+        "tactical-awareness"
+      ],
+      "difficulty": 1,
+      "prerequisites": [],
+      "acceptedMoves": [
+        {
+          "move": "Qxd4",
+          "continuation": [
+            "Ke7",
+            "Kf2"
+          ],
+          "opponentReplies": [
+            "Ke7"
+          ],
+          "note": "The queen on d4 is undefended."
+        }
+      ],
+      "rejectedMoves": [],
+      "hints": [
+        "Look at the black queen.",
+        "Is it defended?",
+        "Qxd4 wins it."
+      ],
+      "explanation": {
+        "summary": "The exact square changed, but the loose-piece condition did not.",
+        "points": [
+          {
+            "fact": "The black queen on d4 has no defender.",
+            "detail": "Qxd4 wins it."
+          }
+        ],
+        "lesson": "Recognize the condition, not just the square.",
+        "confidence": "CURATED_INSTRUCTIONAL",
+        "conceptIds": [
+          "hanging-piece",
+          "tactical-awareness"
+        ]
+      },
+      "transferIds": [],
+      "provenance": "Authored for Chess Trainer 2.0; engine-checked with Stockfish 17.1.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "opening-develop",
+      "version": 1,
+      "title": "Choose a developing move",
+      "fen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+      "sideToMove": "WHITE",
+      "type": "POSITIONAL_DECISION",
+      "objective": "White has several reasonable plans. Pick a move that develops, fights for the center, or clarifies the pawn structure.",
+      "conceptIds": [
+        "development",
+        "central-control",
+        "opening-structure",
+        "candidate-moves"
+      ],
+      "difficulty": 2,
+      "prerequisites": [],
+      "acceptedMoves": [
+        {
+          "move": "Nc3",
+          "continuation": [
+            "Nf6",
+            "Bg5"
+          ],
+          "opponentReplies": [
+            "Nf6"
+          ],
+          "note": "Nc3 develops and increases pressure on d5."
+        },
+        {
+          "move": "Nf3",
+          "continuation": [
+            "Nf6",
+            "cxd5",
+            "exd5",
+            "Nc3"
+          ],
+          "opponentReplies": [
+            "Nf6"
+          ],
+          "note": "Nf3 develops and prepares to contest the center."
+        },
+        {
+          "move": "cxd5",
+          "continuation": [
+            "exd5",
+            "Nc3"
+          ],
+          "opponentReplies": [
+            "exd5"
+          ],
+          "note": "Trading on d5 clarifies the structure and opens the c-file after the recapture."
+        }
+      ],
+      "rejectedMoves": [
+        {
+          "move": "Qa4+",
+          "refutation": [
+            "Nc6"
+          ],
+          "reason": "The early queen check is easy to answer and does not help development."
+        }
+      ],
+      "hints": [
+        "Which pieces are still on their starting squares?",
+        "Which move improves the most useful piece?",
+        "Nc3, Nf3, and cxd5 are all reasonable."
+      ],
+      "explanation": {
+        "summary": "There is not always one best move. In this structure, several developing plans are sound.",
+        "points": [
+          {
+            "fact": "White's b1-knight and g1-knight are undeveloped.",
+            "detail": "Nc3 and Nf3 both improve them."
+          },
+          {
+            "fact": "The d5-pawn is a central target.",
+            "detail": "cxd5 clarifies the structure and opens lines."
+          }
+        ],
+        "lesson": "In the opening, compare development, central control, and structure rather than memorizing one move.",
+        "confidence": "CURATED_INSTRUCTIONAL",
+        "conceptIds": [
+          "development",
+          "central-control",
+          "opening-structure",
+          "candidate-moves"
+        ]
+      },
+      "transferIds": [
+        "central-break"
+      ],
+      "provenance": "Authored for Chess Trainer 2.0; engine-checked with Stockfish 17.1.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "central-break",
+      "version": 1,
+      "title": "Find the central break",
+      "fen": "r1bqk2r/pp3ppp/2n1pn2/2bp4/8/1PN1PN2/PBPP1PPP/R2QKB1R w KQkq - 0 6",
+      "sideToMove": "WHITE",
+      "type": "POSITIONAL_DECISION",
+      "objective": "White has a space advantage but has not yet challenged the center. Find the pawn break or a piece improvement.",
+      "conceptIds": [
+        "pawn-break",
+        "central-control",
+        "piece-activity",
+        "development"
+      ],
+      "difficulty": 3,
+      "prerequisites": [],
+      "acceptedMoves": [
+        {
+          "move": "d4",
+          "continuation": [
+            "Bd6",
+            "Bd3",
+            "O-O"
+          ],
+          "opponentReplies": [
+            "Bd6"
+          ],
+          "note": "d4 challenges the center and opens lines for White's pieces."
+        },
+        {
+          "move": "Ne2",
+          "continuation": [
+            "O-O",
+            "Ng3"
+          ],
+          "opponentReplies": [
+            "O-O"
+          ],
+          "note": "Ne2 reroutes the knight toward the kingside."
+        },
+        {
+          "move": "Nb5",
+          "continuation": [
+            "O-O",
+            "Nbd4"
+          ],
+          "opponentReplies": [
+            "O-O"
+          ],
+          "note": "Nb5 finds a more active square for the knight."
+        }
+      ],
+      "rejectedMoves": [
+        {
+          "move": "h4",
+          "refutation": [],
+          "reason": "A wing move does not address the central structure or the undeveloped pieces."
+        }
+      ],
+      "hints": [
+        "Where can White challenge the center?",
+        "Which piece is least active?",
+        "d4 is the main break; Ne2 and Nb5 are piece improvements."
+      ],
+      "explanation": {
+        "summary": "The pawn break d4 gives White's pieces targets and lines. Piece improvements are also reasonable because the position is not forcing.",
+        "points": [
+          {
+            "fact": "White's d-pawn is still on d2.",
+            "detail": "d4 challenges Black's c5/d5 space."
+          },
+          {
+            "fact": "The c3-knight has limited scope.",
+            "detail": "Ne2 or Nb5 improves it."
+          }
+        ],
+        "lesson": "A pawn break is strongest when the pieces are ready to use the opened lines.",
+        "confidence": "CURATED_INSTRUCTIONAL",
+        "conceptIds": [
+          "pawn-break",
+          "central-control",
+          "piece-activity",
+          "development"
+        ]
+      },
+      "transferIds": [
+        "outpost-knight"
+      ],
+      "provenance": "Authored for Chess Trainer 2.0; engine-checked with Stockfish 17.1.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "outpost-knight",
+      "version": 1,
+      "title": "Use the outpost",
+      "fen": "r1bq1rk1/pp3ppp/2n1pn2/2bp4/8/1PN1PN2/PBPP1PPP/R2QKB1R w KQ - 0 7",
+      "sideToMove": "WHITE",
+      "type": "POSITIONAL_DECISION",
+      "objective": "Find a constructive move that improves a piece or claims the center.",
+      "conceptIds": [
+        "knight-outpost",
+        "outpost",
+        "worst-piece",
+        "central-control"
+      ],
+      "difficulty": 2,
+      "prerequisites": [],
+      "acceptedMoves": [
+        {
+          "move": "Nb5",
+          "continuation": [
+            "Re8",
+            "Nbd4"
+          ],
+          "opponentReplies": [
+            "Re8"
+          ],
+          "note": "Nb5 sends the knight to an active outpost and prepares Nbd4."
+        },
+        {
+          "move": "Ne2",
+          "continuation": [
+            "Re8",
+            "Ned4"
+          ],
+          "opponentReplies": [
+            "Re8"
+          ],
+          "note": "Ne2 reroutes the knight toward d4."
+        },
+        {
+          "move": "d4",
+          "continuation": [
+            "Bd6",
+            "Be2",
+            "a6"
+          ],
+          "opponentReplies": [
+            "Bd6"
+          ],
+          "note": "d4 challenges the center and opens the bishop's diagonal."
+        }
+      ],
+      "rejectedMoves": [
+        {
+          "move": "Na4",
+          "refutation": [],
+          "reason": "The knight goes to the edge and loses influence over the center."
+        }
+      ],
+      "hints": [
+        "Which white piece is least active?",
+        "Where can a knight be supported by a pawn?",
+        "Nb5, Ne2, and d4 all improve the position."
+      ],
+      "explanation": {
+        "summary": "An outpost is valuable only when a piece can use it. Nb5 and Nbd4 give the knight a secure role.",
+        "points": [
+          {
+            "fact": "White's c3-knight has no strong central square yet.",
+            "detail": "Nb5 or Ne2 improves it."
+          },
+          {
+            "fact": "The d2-pawn can support a central break.",
+            "detail": "d4 challenges Black's center."
+          }
+        ],
+        "lesson": "When there is no forcing move, improve your worst-placed piece.",
+        "confidence": "CURATED_INSTRUCTIONAL",
+        "conceptIds": [
+          "knight-outpost",
+          "outpost",
+          "worst-piece",
+          "central-control"
+        ]
+      },
+      "transferIds": [],
+      "provenance": "Authored for Chess Trainer 2.0; engine-checked with Stockfish 17.1.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "endgame-key-squares",
+      "version": 1,
+      "title": "Escort the passed pawn",
+      "fen": "1k6/8/1K6/1P6/8/8/8/8 w - - 0 1",
+      "sideToMove": "WHITE",
+      "type": "ENDGAME_PRACTICE",
+      "objective": "White is winning. Find the king move that takes the key squares and escorts the pawn.",
+      "conceptIds": [
+        "endgame-technique",
+        "opposition",
+        "key-squares",
+        "passed-pawn"
+      ],
+      "difficulty": 2,
+      "prerequisites": [],
+      "acceptedMoves": [
+        {
+          "move": "Kc6",
+          "continuation": [
+            "Ka7",
+            "Kc7",
+            "Ka8",
+            "Kb6",
+            "Kb8"
+          ],
+          "opponentReplies": [
+            "Ka7"
+          ],
+          "note": "Kc6 takes the opposition and prepares to escort the b-pawn."
+        },
+        {
+          "move": "Ka6",
+          "continuation": [
+            "Kc7",
+            "b6+",
+            "Kc6",
+            "b7"
+          ],
+          "opponentReplies": [
+            "Kc7"
+          ],
+          "note": "Ka6 is also winning, though the follow-up is different."
+        }
+      ],
+      "rejectedMoves": [
+        {
+          "move": "Ka5",
+          "refutation": [
+            "Kb7"
+          ],
+          "reason": "Ka5 allows the black king to reach b7 and hold the draw."
+        },
+        {
+          "move": "Kc5",
+          "refutation": [
+            "Kb7"
+          ],
+          "reason": "Kc5 also lets the defender reach b7 and blockade the pawn."
+        }
+      ],
+      "hints": [
+        "The black king is in front of the pawn.",
+        "Which king move takes the opposition?",
+        "Kc6 or Ka6 wins; Ka5 and Kc5 only draw."
+      ],
+      "explanation": {
+        "summary": "In king-and-pawn endings, the king must reach the key squares in front of the pawn. Opposition is the tool that forces the defender to give way.",
+        "points": [
+          {
+            "fact": "The b5-pawn needs the king on b6 or c6.",
+            "detail": "Kc6 takes the opposition and prepares Kc7."
+          },
+          {
+            "fact": "Ka5 and Kc5 allow Kb7.",
+            "detail": "The black king then blockades the pawn and draws."
+          }
+        ],
+        "lesson": "Before pushing a passed pawn, ask whether your king can reach the key squares.",
+        "confidence": "CURATED_INSTRUCTIONAL",
+        "conceptIds": [
+          "endgame-technique",
+          "opposition",
+          "key-squares",
+          "passed-pawn"
+        ]
+      },
+      "transferIds": [],
+      "provenance": "Authored for Chess Trainer 2.0; engine-checked with Stockfish 17.1.",
+      "reviewStatus": "REVIEWED"
+    }
+  ]
+}
