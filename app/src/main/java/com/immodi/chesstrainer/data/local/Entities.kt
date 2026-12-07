@@ -233,3 +233,26 @@ data class PositionAnnotationEntity(
     val createdAt: Long = System.currentTimeMillis(),
     val updatedAt: Long = System.currentTimeMillis()
 )
+
+
+@Entity(tableName = "openings", indices = [Index("name")])
+data class OpeningEntity(
+    @PrimaryKey val id: String,
+    val version: Int = 1,
+    val name: String,
+    val eco: String = "",
+    val movesJson: String = "[]",
+    val structure: String = "",
+    val plansJson: String = "[]",
+    val ideasJson: String = "[]",
+    val difficulty: Int = 1,
+    val provenance: String = "",
+    val reviewStatus: String = "REVIEWED",
+    val orderIndex: Int = 0
+)
+
+@Entity(tableName = "repertoire")
+data class RepertoireEntryEntity(
+    @PrimaryKey val openingId: String,
+    val addedAt: Long = System.currentTimeMillis()
+)

@@ -74,6 +74,24 @@ interface ContentDao {
     @Query("SELECT * FROM endgames WHERE id = :id")
     suspend fun endgame(id: String): EndgameEntity?
 
+    @Query("SELECT * FROM openings ORDER BY orderIndex")
+    fun observeOpenings(): Flow<List<OpeningEntity>>
+
+    @Query("SELECT * FROM openings WHERE id = :id")
+    suspend fun opening(id: String): OpeningEntity?
+
+    @Query("SELECT openingId FROM repertoire")
+    fun observeRepertoire(): Flow<List<String>>
+
+    @Query("SELECT * FROM repertoire WHERE openingId = :id")
+    suspend fun repertoireEntry(id: String): RepertoireEntryEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertRepertoire(entry: RepertoireEntryEntity)
+
+    @Query("DELETE FROM repertoire WHERE openingId = :id")
+    suspend fun deleteRepertoire(id: String)
+
     @Query("SELECT * FROM content_meta WHERE id = 'curriculum'")
     suspend fun contentMeta(): ContentMetaEntity?
 
@@ -93,6 +111,9 @@ interface ContentDao {
     suspend fun upsertEndgames(items: List<EndgameEntity>)
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertOpenings(items: List<OpeningEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertMeta(meta: ContentMetaEntity)
 
     @Query("DELETE FROM concepts")
@@ -109,6 +130,9 @@ interface ContentDao {
 
     @Query("DELETE FROM endgames")
     suspend fun clearEndgames()
+
+    @Query("DELETE FROM openings")
+    suspend fun clearOpenings()
 }
 
 @Dao

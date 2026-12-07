@@ -9,7 +9,8 @@ data class CurriculumDto(
     val lessons: List<LessonDto> = emptyList(),
     val exercises: List<ExerciseDto> = emptyList(),
     val puzzles: List<PuzzleDto> = emptyList(),
-    val endgames: List<EndgamePracticeDto> = emptyList()
+    val endgames: List<EndgamePracticeDto> = emptyList(),
+    val openings: List<OpeningDto> = emptyList()
 )
 
 @Serializable
@@ -150,6 +151,22 @@ data class EndgamePracticeDto(
     val conceptIds: List<String> = emptyList(),
     val difficulty: Int = 1,
     val enginePreset: String = "club",
+    val provenance: String = "",
+    val reviewStatus: String = "REVIEWED"
+)
+
+
+@Serializable
+data class OpeningDto(
+    val id: String,
+    val version: Int = 1,
+    val name: String,
+    val eco: String = "",
+    val moves: List<String> = emptyList(),
+    val structure: String = "",
+    val plans: List<String> = emptyList(),
+    val ideas: List<String> = emptyList(),
+    val difficulty: Int = 1,
     val provenance: String = "",
     val reviewStatus: String = "REVIEWED"
 )

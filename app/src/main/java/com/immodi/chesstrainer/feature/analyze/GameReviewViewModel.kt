@@ -33,6 +33,7 @@ data class GameReviewUiState(
     val path: List<GameNode> = emptyList(),
     val mainline: List<GameNode> = emptyList(),
     val explore: List<GameNode> = emptyList(),
+    val redoExplore: List<GameNode> = emptyList(),
     val orientation: ChessSide = ChessSide.WHITE,
     val live: AnalysisSnapshot? = null,
     val liveSearching: Boolean = false,
@@ -163,12 +164,32 @@ class GameReviewViewModel(
         val after = container.chessRules.applyUci(state.currentFen, move.uci) ?: return
         val san = container.chessRules.toSan(state.currentFen, move.uci) ?: move.uci
         val node = GameNode(move = move.copy(san = san), fen = after.fen)
-        _state.value = state.copy(explore = state.explore + node)
+        _state.value = state.copy(explore = state.explore + node, redoExplore = emptyList())
+        restartLiveAnalysis()
+    }
+
+    fun undoExplore() {
+        val state = _state.value
+        val last = state.explore.lastOrNull() ?: return
+        _state.value = state.copy(
+            explore = state.explore.dropLast(1),
+            redoExplore = state.redoExplore + last
+        )
+        restartLiveAnalysis()
+    }
+
+    fun redoExplore() {
+        val state = _state.value
+        val next = state.redoExplore.lastOrNull() ?: return
+        _state.value = state.copy(
+            explore = state.explore + next,
+            redoExplore = state.redoExplore.dropLast(1)
+        )
         restartLiveAnalysis()
     }
 
     fun backToGame() {
-        _state.value = _state.value.copy(explore = emptyList())
+        _state.value = _state.value.copy(explore = emptyList(), redoExplore = emptyList())
         restartLiveAnalysis()
     }
 

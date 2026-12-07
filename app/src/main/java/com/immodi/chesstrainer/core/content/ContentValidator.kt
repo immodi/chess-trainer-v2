@@ -2,6 +2,7 @@ package com.immodi.chesstrainer.core.content
 
 import com.immodi.chesstrainer.core.chess.ChessRules
 import com.immodi.chesstrainer.core.chess.ChessSide
+import com.immodi.chesstrainer.core.chess.START_FEN
 
 enum class ExerciseType {
     GUIDED_POSITION,
@@ -40,6 +41,9 @@ class ContentValidator(private val rules: ChessRules) {
         }
         if (curriculum.endgames.map { it.id }.size != curriculum.endgames.distinctBy { it.id }.size) {
             errors += "Duplicate endgame ids"
+        }
+        if (curriculum.openings.map { it.id }.size != curriculum.openings.distinctBy { it.id }.size) {
+            errors += "Duplicate opening ids"
         }
         if (curriculum.lessons.map { it.id }.size != curriculum.lessons.distinctBy { it.id }.size) {
             errors += "Duplicate lesson ids"
@@ -82,6 +86,20 @@ class ContentValidator(private val rules: ChessRules) {
                         errors += "Lesson ${lesson.id}, section '${section.title}': bad highlight $square"
                     }
                 }
+            }
+        }
+
+        for (opening in curriculum.openings) {
+            val label = "Opening ${opening.id}"
+            if (opening.name.isBlank()) errors += "$label: blank name"
+            var current = START_FEN
+            for ((index, san) in opening.moves.withIndex()) {
+                val move = rules.applySan(current, san)
+                if (move == null) {
+                    errors += "$label: illegal opening move '$san' at index $index"
+                    break
+                }
+                current = rules.applyUci(current, move.uci)?.fen ?: break
             }
         }
 

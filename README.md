@@ -45,6 +45,8 @@ language.
 - **Training runner**: guided positions, candidate selection, calculation mode,
   progressive hints, solution, partial credit, saved attempts, transfer
   exercises, and concept evidence.
+- **Opening explorer**: eight curated openings with move playback, structures,
+  plans, ideas, and a saved repertoire.
 - **Puzzle mode**: 12 curated puzzles with daily puzzle, rating/difficulty,
   progressive hints, automatic opponent replies, solution explanations, and
   saved puzzle evidence.
@@ -57,7 +59,7 @@ language.
 - **Persistent annotations**: mark positions and write notes during game
   review; both survive app restarts.
 - **Seed curriculum**: 48 concepts, 11 lessons, 19 reviewed exercises, 12
-  puzzles, and 4 endgame positions. A CI-friendly validator checks every FEN,
+  puzzles, 4 endgame positions, and 8 opening-structure guides. A CI-friendly validator checks every FEN,
   accepted line, refutation, hint, puzzle solution, and transfer reference.
 - **Analyze**: import/paste/sample PGN, move navigation, live engine lines,
   legal variation exploration, persistent position notes/marks, full-game
@@ -159,16 +161,16 @@ The repository includes two GitHub Actions workflows:
 - `.github/workflows/ci.yml` — runs unit tests and builds a debug APK on pushes
   and pull requests.
 - `.github/workflows/release.yml` — builds, tests, signs, and publishes the APK
-  to a GitHub Release when a tag such as `v2.1.0` is pushed.
+  to a GitHub Release when a tag such as `v2.2.0` is pushed.
 
 ```bash
-git tag v2.1.0
-git push origin v2.1.0
+git tag v2.2.0
+git push origin v2.2.0
 ```
 
 The release job publishes:
 
-- `chess-trainer-2.1.0.apk`
+- `chess-trainer-2.2.0.apk`
 - `SHA256SUMS.txt`
 
 Release signing is optional. If these repository secrets are configured, the
@@ -204,7 +206,12 @@ for the exact bundled Stockfish binaries and any network files before release.
   for the player's side. Imported PGNs do not yet ask which side the user
   played, so they are reviewed without attributing mistakes to the user.
   Adding a side selector on import is the next step.
-- No cloud, account, LLM, opening explorer, repertoire manager, or social play.
+- Cloud analysis, accounts, social play, leaderboards, chess variants, and an
+  optional LLM remain outside the product boundaries in the specification.
+- The opening explorer is a curated teaching set, not a multi-million-game
+  database.
 - Board pieces use platform Unicode chess glyphs; a custom vector piece set
   would make rendering more consistent across devices.
-- Release signing, ABI splits, and store packaging are not configured yet.
+- The release workflow produces a universal APK. ABI splits/Play Asset Delivery
+  and a store signing key are distribution-engineering work; without a
+  keystore secret the APK uses the debug key.

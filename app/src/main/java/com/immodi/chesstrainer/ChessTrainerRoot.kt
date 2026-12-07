@@ -33,6 +33,8 @@ import com.immodi.chesstrainer.feature.diagnostic.DiagnosticScreen
 import com.immodi.chesstrainer.feature.home.HomeScreen
 import com.immodi.chesstrainer.feature.learn.LearnScreen
 import com.immodi.chesstrainer.feature.learn.LessonDetailScreen
+import com.immodi.chesstrainer.feature.openings.OpeningDetailScreen
+import com.immodi.chesstrainer.feature.openings.OpeningListScreen
 import com.immodi.chesstrainer.feature.play.PlayScreen
 import com.immodi.chesstrainer.feature.puzzles.PuzzleListScreen
 import com.immodi.chesstrainer.feature.puzzles.PuzzleScreen
@@ -115,6 +117,25 @@ fun ChessTrainerRoot(container: AppContainer) {
                     settings = settings,
                     onBack = { navController.popBackStack() },
                     onNavigate = { navController.navigate(it) }
+                )
+            }
+            composable("openings") {
+                OpeningListScreen(
+                    container = container,
+                    onBack = { navController.popBackStack() },
+                    onNavigate = { navController.navigate(it) }
+                )
+            }
+            composable(
+                route = "openings/{openingId}",
+                arguments = listOf(navArgument("openingId") { type = NavType.StringType })
+            ) { entry ->
+                val openingId = entry.arguments?.getString("openingId") ?: return@composable
+                OpeningDetailScreen(
+                    container = container,
+                    openingId = openingId,
+                    settings = settings,
+                    onBack = { navController.popBackStack() }
                 )
             }
             composable("train") {

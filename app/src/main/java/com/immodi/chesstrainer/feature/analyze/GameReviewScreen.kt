@@ -197,8 +197,9 @@ fun GameReviewScreen(
                     onMove = vm::exploreMove,
                     onFirst = vm::goToStart,
                     onPrevious = {
-                        if (state.exploring) vm.backToGame() else vm.previous()
+                        if (state.exploring) vm.undoExplore() else vm.previous()
                     },
+                    onRedo = if (state.exploring) vm::redoExplore else null,
                     onNext = { if (!state.exploring) vm.next() },
                     onLast = vm::goToEnd,
                     onFlip = vm::flip

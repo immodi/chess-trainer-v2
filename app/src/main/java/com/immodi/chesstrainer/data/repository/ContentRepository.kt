@@ -15,6 +15,7 @@ import com.immodi.chesstrainer.core.content.LessonDto
 import com.immodi.chesstrainer.core.content.LessonSectionDto
 import com.immodi.chesstrainer.core.content.PuzzleDto
 import com.immodi.chesstrainer.core.content.PuzzleSolutionDto
+import com.immodi.chesstrainer.core.content.OpeningDto
 import com.immodi.chesstrainer.core.content.RejectedMoveDto
 import com.immodi.chesstrainer.data.local.ChessConceptEntity as ConceptEntity
 import com.immodi.chesstrainer.data.local.ChessDatabase
@@ -22,7 +23,9 @@ import com.immodi.chesstrainer.data.local.ContentMetaEntity
 import com.immodi.chesstrainer.data.local.EndgameEntity
 import com.immodi.chesstrainer.data.local.ExerciseEntity
 import com.immodi.chesstrainer.data.local.LessonEntity
+import com.immodi.chesstrainer.data.local.OpeningEntity
 import com.immodi.chesstrainer.data.local.PuzzleEntity
+import com.immodi.chesstrainer.data.local.RepertoireEntryEntity
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -63,6 +66,7 @@ class ContentRepository(
                 dao.clearExercises()
                 dao.clearPuzzles()
                 dao.clearEndgames()
+                dao.clearOpenings()
                 dao.upsertConcepts(curriculum.concepts.map { it.toEntity() })
                 dao.upsertLessons(curriculum.lessons.mapIndexed { index, lesson -> lesson.toEntity(index) })
                 dao.upsertExercises(
@@ -70,6 +74,7 @@ class ContentRepository(
                 )
                 dao.upsertPuzzles(curriculum.puzzles.mapIndexed { index, puzzle -> puzzle.toEntity(index) })
                 dao.upsertEndgames(curriculum.endgames.mapIndexed { index, endgame -> endgame.toEntity(index) })
+                dao.upsertOpenings(curriculum.openings.mapIndexed { index, opening -> opening.toEntity(index) })
                 dao.upsertMeta(ContentMetaEntity("curriculum", curriculum.version))
             }
             Log.i(TAG, "Seeded ${curriculum.concepts.size} concepts, ${curriculum.lessons.size} lessons, ${curriculum.exercises.size} exercises, ${curriculum.puzzles.size} puzzles, ${curriculum.endgames.size} endgames")
@@ -95,6 +100,19 @@ class ContentRepository(
 
     fun observeEndgames(): Flow<List<EndgamePracticeDto>> =
         dao.observeEndgames().map { list -> list.map { it.toDto() } }
+
+    fun observeOpenings(): Flow<List<OpeningDto>> =
+        dao.observeOpenings().map { list -> list.map { it.toDto() } }
+
+    fun observeRepertoire(): Flow<Set<String>> =
+        dao.observeRepertoire().map { it.toSet() }
+
+    suspend fun opening(id: String): OpeningDto? = dao.opening(id)?.toDto()
+
+    suspend fun setRepertoire(openingId: String, saved: Boolean) {
+        if (saved) dao.upsertRepertoire(RepertoireEntryEntity(openingId))
+        else dao.deleteRepertoire(openingId)
+    }
 
     suspend fun concept(id: String): ConceptDto? = dao.concept(id)?.toDto()
 
@@ -272,6 +290,35 @@ class ContentRepository(
         conceptIds = decodeList(conceptIdsJson, String.serializer()),
         difficulty = difficulty,
         enginePreset = enginePreset,
+        provenance = provenance,
+        reviewStatus = reviewStatus
+    )
+
+    private fun OpeningDto.toEntity(order: Int) = OpeningEntity(
+        id = id,
+        version = version,
+        name = name,
+        eco = eco,
+        movesJson = encodeList(moves, String.serializer()),
+        structure = structure,
+        plansJson = encodeList(plans, String.serializer()),
+        ideasJson = encodeList(ideas, String.serializer()),
+        difficulty = difficulty,
+        provenance = provenance,
+        reviewStatus = reviewStatus,
+        orderIndex = order
+    )
+
+    private fun OpeningEntity.toDto() = OpeningDto(
+        id = id,
+        version = version,
+        name = name,
+        eco = eco,
+        moves = decodeList(movesJson, String.serializer()),
+        structure = structure,
+        plans = decodeList(plansJson, String.serializer()),
+        ideas = decodeList(ideasJson, String.serializer()),
+        difficulty = difficulty,
         provenance = provenance,
         reviewStatus = reviewStatus
     )

@@ -78,6 +78,24 @@ fun LearnScreen(
             )
         }
         item {
+            Card(
+                onClick = { onNavigate("openings") },
+                modifier = Modifier.fillMaxWidth(),
+                shape = androidx.compose.foundation.shape.RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.secondaryContainer
+                )
+            ) {
+                Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Text("Opening explorer", style = MaterialTheme.typography.titleLarge)
+                    Text(
+                        "Structures, typical plans, and a saved repertoire. Learn the position, not just the move order.",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
+            }
+        }
+        item {
             SectionCard(
                 title = "How to study a lesson",
                 subtitle = "Read the idea, play through the example, then answer the question before revealing it."

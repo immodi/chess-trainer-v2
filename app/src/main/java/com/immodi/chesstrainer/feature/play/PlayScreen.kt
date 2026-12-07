@@ -31,7 +31,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import android.speech.tts.TextToSpeech
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -242,6 +248,23 @@ private fun PlayGame(
 ) {
     val position = container.chessRules.position(state.fen)
     val sideToMove = position.sideToMove
+    val context = LocalContext.current
+    var ttsReady by remember { mutableStateOf(false) }
+    val tts = remember {
+        TextToSpeech(context) { status -> ttsReady = status == TextToSpeech.SUCCESS }
+    }
+    DisposableEffect(Unit) {
+        onDispose {
+            tts.stop()
+            tts.shutdown()
+        }
+    }
+    LaunchedEffect(state.lastMove?.uci, settings.moveAnnouncements, ttsReady) {
+        val move = state.lastMove
+        if (settings.moveAnnouncements && ttsReady && move != null) {
+            tts.speak(move.display(), TextToSpeech.QUEUE_FLUSH, null, "move-${move.uci}")
+        }
+    }
     val canInteract = state.phase == PlayPhase.PLAYING &&
         !state.thinking && !state.paused && sideToMove == state.playerColor
     val moveNodes = state.moves.mapIndexed { index, move ->

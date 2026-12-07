@@ -15,6 +15,7 @@ import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.FirstPage
 import androidx.compose.material.icons.filled.FlipCameraAndroid
 import androidx.compose.material.icons.filled.LastPage
+import androidx.compose.material.icons.filled.Redo
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -55,6 +56,7 @@ fun BoardWithControls(
     onMove: (String, String, Char?) -> Unit = { _, _, _ -> },
     onFirst: (() -> Unit)? = null,
     onPrevious: (() -> Unit)? = null,
+    onRedo: (() -> Unit)? = null,
     onNext: (() -> Unit)? = null,
     onLast: (() -> Unit)? = null,
     onFlip: (() -> Unit)? = null
@@ -116,6 +118,7 @@ fun BoardWithControls(
                 Row {
                     NavIcon(Icons.Filled.FirstPage, "Start", onFirst)
                     NavIcon(Icons.Filled.ChevronLeft, "Previous move", onPrevious)
+                    NavIcon(Icons.Filled.Redo, "Redo", onRedo)
                     NavIcon(Icons.Filled.ChevronRight, "Next move", onNext)
                     NavIcon(Icons.Filled.LastPage, "End", onLast)
                 }

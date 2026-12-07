@@ -10,8 +10,8 @@ android {
     namespace = "com.immodi.chesstrainer"
     compileSdk = 35
 
-    val envVersionName = System.getenv("VERSION_NAME")?.takeIf { it.isNotBlank() } ?: "2.1.0"
-    val envVersionCode = System.getenv("VERSION_CODE")?.toIntOrNull() ?: 2
+    val envVersionName = System.getenv("VERSION_NAME")?.takeIf { it.isNotBlank() } ?: "2.2.0"
+    val envVersionCode = System.getenv("VERSION_CODE")?.toIntOrNull() ?: 3
 
     defaultConfig {
         applicationId = "com.immodi.chesstrainer"

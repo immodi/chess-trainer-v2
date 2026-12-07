@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "concepts": [
     {
       "id": "threat-awareness",
@@ -3281,6 +3281,241 @@
       "difficulty": 2,
       "enginePreset": "club",
       "provenance": "Authored for Chess Trainer 2.0.",
+      "reviewStatus": "REVIEWED"
+    }
+  ],
+  "openings": [
+    {
+      "id": "italian",
+      "version": 1,
+      "name": "Italian Game",
+      "eco": "C50",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bc4",
+        "Bc5",
+        "c3",
+        "Nf6",
+        "d4"
+      ],
+      "structure": "White builds a broad center with d4; Black challenges it with ...d5 or ...exd4.",
+      "plans": [
+        "White: c3 and d4 to build the center.",
+        "Black: ...d6, ...O-O, and ...Na5 or ...Bb6."
+      ],
+      "ideas": [
+        "Development",
+        "central control",
+        "king safety"
+      ],
+      "difficulty": 1,
+      "provenance": "Curated opening structure example.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "ruy-lopez",
+      "version": 1,
+      "name": "Ruy Lopez",
+      "eco": "C60",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bb5",
+        "a6",
+        "Ba4",
+        "Nf6",
+        "O-O"
+      ],
+      "structure": "White pressures e5 indirectly; Black builds a flexible center.",
+      "plans": [
+        "White: Re1, c3, d4.",
+        "Black: ...Be7, ...b5, ...d6, and ...O-O."
+      ],
+      "ideas": [
+        "Pressure on e5",
+        "development",
+        "central tension"
+      ],
+      "difficulty": 2,
+      "provenance": "Curated opening structure example.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "sicilian",
+      "version": 1,
+      "name": "Sicilian Defence",
+      "eco": "B50",
+      "moves": [
+        "e4",
+        "c5",
+        "Nf3",
+        "d6",
+        "d4",
+        "cxd4",
+        "Nxd4",
+        "Nf6",
+        "Nc3"
+      ],
+      "structure": "Black trades a c-pawn for central space and attacks the d4-knight.",
+      "plans": [
+        "White: castle queenside, attack the kingside.",
+        "Black: ...a6, ...e6, and pressure on the queenside."
+      ],
+      "ideas": [
+        "Asymmetry",
+        "open c-file",
+        "piece activity"
+      ],
+      "difficulty": 2,
+      "provenance": "Curated opening structure example.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "french",
+      "version": 1,
+      "name": "French Defence",
+      "eco": "C00",
+      "moves": [
+        "e4",
+        "e6",
+        "d4",
+        "d5",
+        "Nc3",
+        "Nf6",
+        "e5"
+      ],
+      "structure": "White gains space; Black attacks the pawn chain with ...c5.",
+      "plans": [
+        "White: defend d4 and play on the kingside.",
+        "Black: ...c5, ...Nc6, and pressure on d4."
+      ],
+      "ideas": [
+        "Pawn chains",
+        "space",
+        "pawn breaks"
+      ],
+      "difficulty": 2,
+      "provenance": "Curated opening structure example.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "caro-kann",
+      "version": 1,
+      "name": "Caro-Kann Defence",
+      "eco": "B10",
+      "moves": [
+        "e4",
+        "c6",
+        "d4",
+        "d5",
+        "Nc3",
+        "dxe4",
+        "Nxe4",
+        "Bf5"
+      ],
+      "structure": "Black develops the light bishop before ...e6, avoiding a passive bishop.",
+      "plans": [
+        "White: castle, c3, and pressure on the center.",
+        "Black: ...e6, ...Nd7, and ...Ngf6."
+      ],
+      "ideas": [
+        "Development",
+        "good bishop",
+        "central structure"
+      ],
+      "difficulty": 2,
+      "provenance": "Curated opening structure example.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "qgd",
+      "version": 1,
+      "name": "Queen's Gambit Declined",
+      "eco": "D30",
+      "moves": [
+        "d4",
+        "d5",
+        "c4",
+        "e6",
+        "Nc3",
+        "Nf6",
+        "Bg5"
+      ],
+      "structure": "White pressures d5; Black accepts a slightly cramped but solid position.",
+      "plans": [
+        "White: develop, contest the c-file, and prepare e4.",
+        "Black: ...Be7, ...O-O, and ...c5 or ...dxc4."
+      ],
+      "ideas": [
+        "Central tension",
+        "development",
+        "pawn structure"
+      ],
+      "difficulty": 2,
+      "provenance": "Curated opening structure example.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "kid",
+      "version": 1,
+      "name": "King's Indian Defence",
+      "eco": "E60",
+      "moves": [
+        "d4",
+        "Nf6",
+        "c4",
+        "g6",
+        "Nc3",
+        "Bg7",
+        "e4",
+        "d6",
+        "Nf3"
+      ],
+      "structure": "White takes space; Black prepares ...e5 or ...c5 against the center.",
+      "plans": [
+        "White: O-O and play on the queenside.",
+        "Black: ...O-O, ...e5, and kingside counterplay."
+      ],
+      "ideas": [
+        "Space",
+        "pawn breaks",
+        "opposite-side plans"
+      ],
+      "difficulty": 3,
+      "provenance": "Curated opening structure example.",
+      "reviewStatus": "REVIEWED"
+    },
+    {
+      "id": "london",
+      "version": 1,
+      "name": "London System",
+      "eco": "D02",
+      "moves": [
+        "d4",
+        "d5",
+        "Nf3",
+        "Nf6",
+        "Bf4",
+        "e6",
+        "e3"
+      ],
+      "structure": "White develops the dark bishop outside the pawn chain and builds a solid center.",
+      "plans": [
+        "White: Bd3, Nbd2, c3, and a kingside plan.",
+        "Black: ...c5, ...Nc6, and pressure on d4."
+      ],
+      "ideas": [
+        "Good bishop",
+        "development",
+        "central stability"
+      ],
+      "difficulty": 1,
+      "provenance": "Curated opening structure example.",
       "reviewStatus": "REVIEWED"
     }
   ]

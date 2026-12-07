@@ -22,7 +22,9 @@ import androidx.room.RoomDatabase
         ContentMetaEntity::class,
         PuzzleEntity::class,
         EndgameEntity::class,
-        PositionAnnotationEntity::class
+        PositionAnnotationEntity::class,
+        OpeningEntity::class,
+        RepertoireEntryEntity::class
     ],
     version = 2,
     exportSchema = true

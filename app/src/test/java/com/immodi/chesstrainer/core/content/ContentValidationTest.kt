@@ -29,6 +29,7 @@ class ContentValidationTest {
         assertTrue(curriculum.exercises.size >= 12)
         assertTrue(curriculum.puzzles.size >= 10)
         assertTrue(curriculum.endgames.size >= 3)
+        assertTrue(curriculum.openings.size >= 6)
         assertTrue(curriculum.exercises.any { it.typeEnum == ExerciseType.DEFENSE })
         assertTrue(curriculum.exercises.any { it.typeEnum == ExerciseType.POSITIONAL_DECISION })
         assertTrue(curriculum.exercises.any { it.typeEnum == ExerciseType.TACTICAL_RECOGNITION })
@@ -57,6 +58,9 @@ class ContentValidationTest {
         }
         curriculum.endgames.forEach { endgame ->
             assertTrue(endgame.id, rules.isValidFen(endgame.fen))
+        }
+        curriculum.openings.forEach { opening ->
+            assertTrue(opening.id, opening.moves.isNotEmpty())
         }
     }
 
